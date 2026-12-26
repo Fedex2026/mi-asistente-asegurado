@@ -1,0 +1,1367 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061b3d">
+<title>Mi Asistente Asegurado</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --azul: #0649cf;
+    --marino: #061b3d;
+    --verde: #087b38;
+    --rojo: #d71930;
+    --gris: #f1f3f7;
+    --borde: #dce0e8;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #e9edf3;
+    color: #101828;
+}
+
+.app {
+    max-width: 650px;
+    min-height: 100vh;
+    margin: auto;
+    background: white;
+}
+
+header {
+    background: linear-gradient(135deg, #03142e, #092c59);
+    color: white;
+    padding: 20px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 38px;
+}
+
+.marca {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.05;
+    flex: 1;
+}
+
+.icono-header {
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    position: relative;
+}
+
+.notificacion {
+    position: absolute;
+    top: -6px;
+    right: -3px;
+    background: #e52235;
+    color: white;
+    border-radius: 20px;
+    padding: 2px 5px;
+    font-size: 10px;
+}
+
+main {
+    padding: 12px;
+}
+
+button, input, select {
+    font-family: inherit;
+    font-size: 14px;
+}
+
+button {
+    cursor: pointer;
+}
+
+.modos {
+    display: flex;
+    gap: 5px;
+    background: var(--gris);
+    padding: 4px;
+    border-radius: 12px;
+}
+
+.modos button {
+    flex: 1;
+    padding: 11px 3px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    font-weight: bold;
+    color: #101828;
+}
+
+.modos button.activo {
+    background: var(--azul);
+    color: white;
+}
+
+.buscador {
+    display: flex;
+    margin: 10px 0;
+    border: 2px solid var(--borde);
+    border-radius: 11px;
+    overflow: hidden;
+    align-items: center;
+}
+
+.buscador > i {
+    padding-left: 12px;
+    font-size: 20px;
+}
+
+.buscador input {
+    flex: 1;
+    width: 0;
+    border: 0;
+    outline: none;
+    padding: 13px 10px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.buscador button {
+    border: none;
+    background: var(--azul);
+    color: white;
+    padding: 13px 20px;
+    font-size: 19px;
+}
+
+.vehiculo {
+    display: grid;
+    grid-template-columns: 85px 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+.foto-auto {
+    color: #526078;
+    font-size: 48px;
+    background: #f5f7fa;
+    border-radius: 12px;
+    padding: 15px 8px;
+    text-align: center;
+}
+
+.foto-auto img {
+    width: 100%;
+    object-fit: contain;
+}
+
+h2 {
+    margin: 0 0 5px;
+    font-size: 21px;
+}
+
+.subtitulo {
+    font-size: 12px;
+    color: #475569;
+}
+
+.placa {
+    display: inline-block;
+    border: 1px solid #9ca6b6;
+    background: #f1f3f6;
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 7px;
+}
+
+.estado {
+    display: inline-block;
+    border-radius: 8px;
+    padding: 6px 10px;
+    background: #f2a000;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 7px 0 3px;
+}
+
+.motivo {
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.datos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 12px 0;
+}
+
+.dato {
+    padding: 5px;
+    border-right: 1px solid var(--borde);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dato:last-child {
+    border-right: none;
+}
+
+.dato i {
+    color: var(--azul);
+    font-size: 16px;
+}
+
+.dato small {
+    display: block;
+    font-size: 10px;
+    color: #475569;
+    margin: 5px 0;
+}
+
+.dato strong {
+    font-size: 12px;
+}
+
+.gnp {
+    color: #e87800;
+    font-size: 20px !important;
+}
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin: 10px 0;
+}
+
+.indicador {
+    background: var(--gris);
+    border-radius: 10px;
+    padding: 10px 6px;
+    min-width: 0;
+}
+
+.indicador i {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.indicador small {
+    display: block;
+    font-size: 10px;
+    min-height: 26px;
+    line-height: 1.3;
+}
+
+.indicador strong {
+    font-size: 14px;
+    display: block;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.indicador.rojo {
+    background: #fff0f1;
+    color: var(--rojo);
+}
+
+.sin-siniestros {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #e9fbe9;
+    border: 1px solid #b5dfba;
+    padding: 12px;
+    border-radius: 10px;
+    color: #096b2c;
+    margin-top: 12px;
+}
+
+.sin-siniestros i {
+    font-size: 30px;
+}
+
+.sin-siniestros strong {
+    display: block;
+    font-size: 16px;
+}
+
+.sin-siniestros small {
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.recordatorio {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--gris);
+    padding: 10px;
+    border-radius: 8px;
+    margin: 7px 0 13px;
+    font-size: 11px;
+}
+
+.recordatorio strong {
+    color: var(--azul);
+}
+
+.switch {
+    margin-left: auto;
+    width: 37px;
+    height: 22px;
+    accent-color: var(--verde);
+}
+
+.pestanas {
+    display: flex;
+    background: var(--gris);
+    padding: 4px;
+    gap: 3px;
+    border-radius: 10px;
+}
+
+.pestanas button {
+    flex: 1;
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 2px;
+    font-size: 11px;
+    font-weight: bold;
+    background: transparent;
+}
+
+.pestanas button.activo {
+    background: var(--azul);
+    color: white;
+}
+
+h3 {
+    font-size: 16px;
+    margin: 17px 0 10px;
+}
+
+.siniestro {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fafbfc;
+    border: 1px solid var(--borde);
+    padding: 12px 9px;
+    border-radius: 11px;
+    margin-bottom: 7px;
+    cursor: pointer;
+}
+
+.siniestro > i {
+    color: var(--rojo);
+    font-size: 24px;
+}
+
+.siniestro-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.siniestro-info strong {
+    font-size: 14px;
+}
+
+.siniestro-info small {
+    display: block;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.etiqueta {
+    border-radius: 20px;
+    padding: 5px 7px;
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.pendiente {
+    background: #ffdbdf;
+    color: #ae1425;
+}
+
+.cerrado {
+    background: #d4f9d9;
+    color: #087a32;
+}
+
+.encabezado-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-verde {
+    background: var(--verde);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.documentos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+}
+
+.documento {
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: #f8f9fc;
+    padding: 12px 5px;
+    text-align: center;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.documento i {
+    font-size: 28px;
+    color: #17468c;
+    margin-bottom: 9px;
+}
+
+.documento span {
+    display: block;
+    font-size: 10px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.agregar {
+    border: 2px dashed #b8c2d0;
+}
+
+.fila-detalle {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--borde);
+    font-size: 13px;
+}
+
+.btn-azul {
+    width: 100%;
+    background: var(--azul);
+    color: white;
+    padding: 13px;
+    border: 0;
+    border-radius: 9px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.aviso-demo {
+    font-size: 10px;
+    text-align: center;
+    color: #64748b;
+    padding: 15px 0;
+}
+
+dialog {
+    width: 90%;
+    max-width: 440px;
+    border: 0;
+    border-radius: 15px;
+    padding: 20px;
+    color: #101828;
+}
+
+dialog::backdrop {
+    background: #0009;
+}
+
+dialog h3 {
+    margin-top: 0;
+}
+
+.resultado {
+    padding: 13px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    margin: 8px 0;
+    cursor: pointer;
+    background: #f8fafc;
+}
+
+.alerta {
+    background: #fff0f1;
+    color: #ad1428;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+@media (min-width: 500px) {
+    .vehiculo {
+        grid-template-columns: 125px 1fr;
+    }
+
+    .indicador strong {
+        font-size: 18px;
+    }
+
+    .dato strong {
+        font-size: 15px;
+    }
+
+    .pestanas button {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+    <div class="logo">
+        <i class="fa-solid fa-shield-halved"></i>
+    </div>
+
+    <div class="marca">
+        MI ASISTENTE<br>ASEGURADO
+    </div>
+
+    <button class="icono-header" onclick="verAlertas()" aria-label="Notificaciones">
+        <i class="fa-regular fa-bell"></i>
+        <span class="notificacion">2</span>
+    </button>
+
+    <button class="icono-header" onclick="verMenu()" aria-label="Menú">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+</header>
+
+<main>
+
+<div class="modos">
+    <button id="modoPlacas" class="activo" onclick="cambiarModo('placas')">
+        <i class="fa-solid fa-car"></i> Placas
+    </button>
+
+    <button id="modoMarca" onclick="cambiarModo('marca')">
+        <i class="fa-solid fa-tag"></i> Marca / Modelo
+    </button>
+</div>
+
+<form class="buscador" onsubmit="buscarVehiculo(event)">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input id="buscar" placeholder="Escribe las placas" autocomplete="off" value="XXX-123">
+    <button type="submit" aria-label="Buscar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+</form>
+
+<div id="resultados" class="oculto"></div>
+
+<div id="expediente">
+
+<section class="vehiculo">
+    <div class="foto-auto" id="fotoAuto">
+        <i class="fa-solid fa-car-side"></i>
+    </div>
+
+    <div>
+        <h2 id="nombreAuto">Chevrolet Aveo</h2>
+        <div class="subtitulo" id="datosAuto">Año: 2019 | Color: Blanco</div>
+        <div class="placa" id="placaAuto">XXX-123</div>
+        <br>
+        <span class="estado" id="estadoAuto"></span>
+        <div class="motivo" id="motivoAuto"></div>
+    </div>
+</section>
+
+<div class="datos">
+
+    <div class="dato">
+        <i class="fa-solid fa-shield-halved"></i>
+        <small>Aseguradora</small>
+        <strong id="aseguradora" class="gnp"></strong>
+    </div>
+
+    <div class="dato">
+        <i class="fa-regular fa-file-lines"></i>
+        <small>Póliza</small>
+        <strong id="poliza"></strong>
+    </div>
+
+    <div class="dato">
+        <i class="fa-regular fa-calendar-days"></i>
+        <small>Vigencia</small>
+        <strong id="vigencia"></strong>
+    </div>
+
+    <div class="dato">
+        <i class="fa-regular fa-user"></i>
+        <small>Asegurado</small>
+        <strong id="asegurado"></strong>
+    </div>
+
+</div>
+
+<div class="indicadores">
+
+    <div class="indicador rojo">
+        <i class="fa-solid fa-car-burst"></i>
+        <small>Siniestros del año</small>
+        <strong id="totalSiniestros"></strong>
+    </div>
+
+    <div class="indicador">
+        <i class="fa-solid fa-coins"></i>
+        <small>Daños estimados</small>
+        <strong id="danos"></strong>
+    </div>
+
+    <div class="indicador rojo">
+        <i class="fa-solid fa-wallet"></i>
+        <small>Pendiente de cobro</small>
+        <strong id="pendienteCobro"></strong>
+    </div>
+
+    <div class="indicador">
+        <i class="fa-regular fa-calendar"></i>
+        <small>Último siniestro</small>
+        <strong id="ultimoSiniestro"></strong>
+    </div>
+
+</div>
+
+<div class="sin-siniestros" id="bloqueSinSiniestros">
+    <i class="fa-solid fa-shield-halved"></i>
+    <div>
+        <strong id="tituloSinSiniestros">Sin nuevos siniestros</strong>
+        <small id="textoSinSiniestros"></small>
+    </div>
+</div>
+
+<div class="recordatorio">
+    <i class="fa-regular fa-calendar-days"></i>
+    <div>
+        Próximo recordatorio:<br>
+        <strong id="proximoRecordatorio"></strong>
+    </div>
+    <input type="checkbox" class="switch" id="activarRecordatorio" checked aria-label="Activar recordatorio" onchange="guardarRecordatorio()">
+</div>
+
+<nav class="pestanas">
+    <button class="activo" data-tab="historial" onclick="abrirPestana('historial')">
+        <i class="fa-solid fa-car"></i> Historial
+    </button>
+
+    <button data-tab="documentos" onclick="abrirPestana('documentos')">
+        <i class="fa-regular fa-folder"></i> Documentos
+    </button>
+
+    <button data-tab="detalles" onclick="abrirPestana('detalles')">
+        <i class="fa-solid fa-circle-info"></i> Detalles
+    </button>
+
+    <button data-tab="cobros" onclick="abrirPestana('cobros')">
+        <i class="fa-solid fa-wallet"></i> Cobros
+    </button>
+</nav>
+
+<section id="historial">
+    <h3>
+        <i class="fa-solid fa-clipboard-list"></i>
+        Historial de Siniestros
+    </h3>
+
+    <div id="listaSiniestros"></div>
+</section>
+
+<section id="detalles" class="oculto">
+    <h3>Datos completos del vehículo</h3>
+    <div id="listaDetalles"></div>
+</section>
+
+<section id="cobros" class="oculto">
+    <h3>Control de cobros</h3>
+    <div id="listaCobros"></div>
+</section>
+
+<section id="documentos">
+
+    <div class="encabezado-seccion">
+        <h3>
+            <i class="fa-regular fa-folder-open"></i>
+            Documentos del vehículo
+        </h3>
+
+        <button class="btn-verde" onclick="subirDocumento()">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            Subir documento
+        </button>
+    </div>
+
+    <div class="documentos" id="listaDocumentos"></div>
+
+    <input type="file" id="archivo" accept="image/*,application/pdf" multiple hidden onchange="seleccionarArchivos(event)">
+
+</section>
+
+</div>
+
+<div class="aviso-demo">
+    MI ASISTENTE ASEGURADO · Versión de demostración<br>
+    Datos ficticios. Sin conexión a Firebase ni Cloudinary.
+</div>
+
+</main>
+</div>
+
+<dialog id="ventana">
+    <h3 id="tituloVentana"></h3>
+    <div id="contenidoVentana"></div>
+    <button class="btn-azul" onclick="document.getElementById('ventana').close()">
+        Cerrar
+    </button>
+</dialog>
+
+<script>
+
+const vehiculos = [
+    {
+        id: "VEH-001",
+        marca: "Chevrolet",
+        modelo: "Aveo",
+        ano: 2019,
+        color: "Blanco",
+        placas: "XXX-123",
+        economico: "ECO-001",
+        serie: "VIN-DEMO-001",
+        aseguradora: "GNP",
+        poliza: "780045321",
+        vigencia: "31/12/2027",
+        asegurado: "Juan Pérez López",
+        propietario: "Empresa de demostración",
+        estado: "En Taller",
+        motivo: "Pendiente de pago de daños por la aseguradora",
+        danos: 48500,
+        pendiente: 48500,
+        foto: "",
+        recordatorio: true
+    },
+    {
+        id: "VEH-002",
+        marca: "Dodge",
+        modelo: "Neon",
+        ano: 2018,
+        color: "Gris",
+        placas: "XDS-456",
+        economico: "ECO-002",
+        serie: "VIN-DEMO-002",
+        aseguradora: "CHUBB",
+        poliza: "C-4567890",
+        vigencia: "15/08/2027",
+        asegurado: "Carlos Hernández",
+        propietario: "Empresa de demostración",
+        estado: "En operación",
+        motivo: "",
+        danos: 22000,
+        pendiente: 0,
+        foto: "",
+        recordatorio: true
+    },
+    {
+        id: "VEH-003",
+        marca: "Nissan",
+        modelo: "Versa",
+        ano: 2022,
+        color: "Plata",
+        placas: "ABC-789",
+        economico: "ECO-003",
+        serie: "VIN-DEMO-003",
+        aseguradora: "AXA",
+        poliza: "AX-004567",
+        vigencia: "10/05/2027",
+        asegurado: "María Torres",
+        propietario: "Empresa de demostración",
+        estado: "En operación",
+        motivo: "",
+        danos: 12000,
+        pendiente: 0,
+        foto: "",
+        recordatorio: true
+    }
+];
+
+const siniestros = [
+    {
+        folio: "SIN-000245",
+        fecha: "2026-08-15",
+        vehiculos: ["VEH-001", "VEH-002"],
+        estado: "Pendiente de cobro",
+        lugar: "Naucalpan",
+        descripcion: "Colisión lateral",
+        monto: 48500
+    },
+    {
+        folio: "SIN-000198",
+        fecha: "2026-03-10",
+        vehiculos: ["VEH-001", "VEH-003"],
+        estado: "Cerrado",
+        lugar: "Atizapán",
+        descripcion: "Colisión por alcance",
+        monto: 12000
+    }
+];
+
+let actual = vehiculos[0];
+let modo = "placas";
+let archivosTemporales = [];
+
+const $ = id => document.getElementById(id);
+
+function moneda(valor) {
+    return new Intl.NumberFormat("es-MX", {
+        style: "currency",
+        currency: "MXN",
+        maximumFractionDigits: 0
+    }).format(valor);
+}
+
+function fechaMX(fecha) {
+    if (!fecha) return "Sin registro";
+
+    return new Date(fecha + "T12:00:00")
+        .toLocaleDateString("es-MX", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+}
+
+function normalizar(texto) {
+    return texto.toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+
+function cambiarModo(nuevoModo) {
+    modo = nuevoModo;
+
+    $("modoPlacas").classList.toggle("activo", modo === "placas");
+    $("modoMarca").classList.toggle("activo", modo === "marca");
+
+    $("buscar").value = "";
+    $("buscar").placeholder = modo === "placas"
+        ? "Escribe las placas"
+        : "Ejemplo: Chevrolet Aveo";
+
+    $("buscar").focus();
+}
+
+function buscarVehiculo(evento) {
+    evento.preventDefault();
+
+    const consulta = normalizar($("buscar").value);
+
+    if (!consulta) return;
+
+    const encontrados = vehiculos.filter(v => {
+        if (modo === "placas") {
+            return normalizar(v.placas).includes(consulta);
+        }
+
+        return normalizar(v.marca + v.modelo).includes(consulta);
+    });
+
+    $("resultados").innerHTML = "";
+    $("resultados").classList.remove("oculto");
+    $("expediente").classList.add("oculto");
+
+    if (encontrados.length === 1) {
+        mostrarVehiculo(encontrados[0]);
+        return;
+    }
+
+    if (!encontrados.length) {
+        $("resultados").textContent = "No se encontraron vehículos.";
+        return;
+    }
+
+    encontrados.forEach(v => {
+        const fila = document.createElement("div");
+        fila.className = "resultado";
+        fila.textContent = v.marca + " " + v.modelo + " | " + v.placas;
+        fila.onclick = () => mostrarVehiculo(v);
+        $("resultados").appendChild(fila);
+    });
+}
+
+function obtenerHistorial(id) {
+    return siniestros
+        .filter(s => s.vehiculos.includes(id))
+        .sort((a, b) => b.fecha.localeCompare(a.fecha));
+}
+
+function mostrarVehiculo(v) {
+
+    actual = v;
+
+    $("resultados").classList.add("oculto");
+    $("expediente").classList.remove("oculto");
+
+    $("nombreAuto").textContent = v.marca + " " + v.modelo;
+    $("datosAuto").textContent = "Año: " + v.ano + " | Color: " + v.color;
+    $("placaAuto").textContent = v.placas;
+    $("estadoAuto").textContent = v.estado;
+    $("motivoAuto").textContent = v.motivo;
+    $("aseguradora").textContent = v.aseguradora;
+    $("poliza").textContent = v.poliza;
+    $("vigencia").textContent = v.vigencia;
+    $("asegurado").textContent = v.asegurado;
+
+    $("estadoAuto").style.background =
+        v.estado === "En Taller" ? "#f2a000" : "#087b38";
+
+    $("aseguradora").style.color =
+        v.aseguradora === "GNP" ? "#e87800" : "#0649cf";
+
+    const historial = obtenerHistorial(v.id);
+    const anoActual = new Date().getFullYear();
+
+    const totalAnual = historial.filter(s =>
+        Number(s.fecha.substring(0, 4)) === anoActual
+    ).length;
+
+    $("totalSiniestros").textContent = totalAnual;
+    $("danos").textContent = moneda(v.danos);
+    $("pendienteCobro").textContent = moneda(v.pendiente);
+
+    $("ultimoSiniestro").textContent = historial.length
+        ? fechaMX(historial[0].fecha)
+        : "Sin registro";
+
+    $("activarRecordatorio").checked = v.recordatorio;
+
+    actualizarRecordatorio(historial);
+    mostrarHistorial(historial);
+    mostrarDocumentos();
+    mostrarDetalles();
+    mostrarCobros();
+    abrirPestana("historial");
+}
+
+function sumarMeses(fecha, meses) {
+    const resultado = new Date(fecha);
+    const dia = resultado.getDate();
+
+    resultado.setDate(1);
+    resultado.setMonth(resultado.getMonth() + meses);
+
+    const ultimoDia = new Date(
+        resultado.getFullYear(),
+        resultado.getMonth() + 1,
+        0
+    ).getDate();
+
+    resultado.setDate(Math.min(dia, ultimoDia));
+
+    return resultado;
+}
+
+function actualizarRecordatorio(historial) {
+
+    if (!historial.length) {
+        $("tituloSinSiniestros").textContent = "Sin siniestros registrados";
+        $("textoSinSiniestros").textContent = "No existe historial previo.";
+        $("proximoRecordatorio").textContent = "Sin programar";
+        return;
+    }
+
+    const ultimaFecha = new Date(historial[0].fecha + "T12:00:00");
+    const hoy = new Date();
+
+    let meses = (hoy.getFullYear() - ultimaFecha.getFullYear()) * 12
+        + hoy.getMonth() - ultimaFecha.getMonth();
+
+    if (sumarMeses(ultimaFecha, meses) > hoy) meses--;
+
+    meses = Math.max(0, meses);
+
+    $("tituloSinSiniestros").textContent =
+        meses >= 2 ? "Sin nuevos siniestros" : "Seguimiento activo";
+
+    $("textoSinSiniestros").textContent =
+        "Esta unidad acumula " + meses +
+        " mes(es) sin nuevos siniestros registrados.";
+
+    const siguiente = sumarMeses(
+        ultimaFecha,
+        Math.max(2, meses + 1)
+    );
+
+    $("proximoRecordatorio").textContent = actual.recordatorio
+        ? siguiente.toLocaleDateString("es-MX")
+        : "Desactivado";
+}
+
+function guardarRecordatorio() {
+    actual.recordatorio = $("activarRecordatorio").checked;
+    actualizarRecordatorio(obtenerHistorial(actual.id));
+}
+
+function mostrarHistorial(historial) {
+
+    $("listaSiniestros").innerHTML = "";
+
+    if (!historial.length) {
+        $("listaSiniestros").textContent = "Sin siniestros registrados.";
+        return;
+    }
+
+    historial.forEach(s => {
+
+        const contrario = vehiculos.find(v =>
+            s.vehiculos.includes(v.id) && v.id !== actual.id
+        );
+
+        const fila = document.createElement("div");
+        fila.className = "siniestro";
+
+        fila.innerHTML = `
+            <i class="fa-solid fa-car-burst"></i>
+            <div class="siniestro-info">
+                <strong>${s.folio}</strong>
+                <small>${fechaMX(s.fecha)}</small>
+                <small>Contra: ${contrario.marca} ${contrario.modelo}</small>
+                <small>Placas: ${contrario.placas}</small>
+            </div>
+            <span class="etiqueta ${s.estado === "Cerrado" ? "cerrado" : "pendiente"}">
+                ${s.estado}
+            </span>
+            <i class="fa-solid fa-chevron-right" style="font-size:12px;color:#334155"></i>
+        `;
+
+        fila.onclick = () => verSiniestro(s, contrario);
+
+        $("listaSiniestros").appendChild(fila);
+    });
+}
+
+function verSiniestro(s, contrario) {
+
+    abrirVentana(s.folio, `
+        <p><b>Fecha:</b> ${fechaMX(s.fecha)}</p>
+        <p><b>Lugar:</b> ${s.lugar}</p>
+        <p><b>Vehículo contrario:</b> ${contrario.marca} ${contrario.modelo}</p>
+        <p><b>Placas:</b> ${contrario.placas}</p>
+        <p><b>Aseguradora:</b> ${contrario.aseguradora}</p>
+        <p><b>Descripción:</b> ${s.descripcion}</p>
+        <p><b>Monto registrado:</b> ${moneda(s.monto)}</p>
+        <p><b>Estado:</b> ${s.estado}</p>
+    `);
+}
+
+function mostrarDetalles() {
+
+    const campos = [
+        ["Número económico", actual.economico],
+        ["Marca", actual.marca],
+        ["Submarca", actual.modelo],
+        ["Año", actual.ano],
+        ["Color", actual.color],
+        ["Placas", actual.placas],
+        ["Número de serie", actual.serie],
+        ["Propietario", actual.propietario],
+        ["Asegurado", actual.asegurado],
+        ["Aseguradora", actual.aseguradora],
+        ["Póliza", actual.poliza],
+        ["Vigencia", actual.vigencia],
+        ["Estado", actual.estado]
+    ];
+
+    $("listaDetalles").innerHTML = campos.map(c => `
+        <div class="fila-detalle">
+            <span>${c[0]}</span>
+            <strong>${c[1]}</strong>
+        </div>
+    `).join("");
+}
+
+function mostrarCobros() {
+
+    $("listaCobros").innerHTML = `
+        <div class="fila-detalle">
+            <span>Daños estimados</span>
+            <strong>${moneda(actual.danos)}</strong>
+        </div>
+
+        <div class="fila-detalle">
+            <span>Pendiente de cobro</span>
+            <strong style="color:#d71930">${moneda(actual.pendiente)}</strong>
+        </div>
+
+        <div class="fila-detalle">
+            <span>Aseguradora de la unidad</span>
+            <strong>${actual.aseguradora}</strong>
+        </div>
+
+        <div class="fila-detalle">
+            <span>Estado del vehículo</span>
+            <strong>${actual.estado}</strong>
+        </div>
+    `;
+}
+
+function mostrarDocumentos() {
+
+    $("listaDocumentos").innerHTML = "";
+
+    const tipos = [
+        ["fa-file-pdf", "Póliza"],
+        ["fa-id-card", "Tarjeta de circulación"],
+        ["fa-address-card", "Identificación"],
+        ["fa-camera", "Fotos del siniestro"]
+    ];
+
+    tipos.forEach(tipo => {
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "documento";
+
+        tarjeta.innerHTML = `
+            <i class="fa-solid ${tipo[0]}"></i>
+            <span>${tipo[1]}</span>
+            <span style="color:#64748b;margin-top:5px">Sin archivo</span>
+        `;
+
+        tarjeta.onclick = subirDocumento;
+        $("listaDocumentos").appendChild(tarjeta);
+    });
+
+    archivosTemporales
+        .filter(a => a.vehiculo === actual.id)
+        .forEach(a => {
+
+            const tarjeta = document.createElement("div");
+            tarjeta.className = "documento";
+
+            const icono = document.createElement("i");
+            icono.className = "fa-solid fa-file";
+
+            const nombre = document.createElement("span");
+            nombre.textContent = a.nombre;
+
+            tarjeta.append(icono, nombre);
+
+            tarjeta.onclick = () => {
+                window.open(a.url, "_blank", "noopener,noreferrer");
+            };
+
+            $("listaDocumentos").appendChild(tarjeta);
+        });
+
+    const agregar = document.createElement("div");
+
+    agregar.className = "documento agregar";
+
+    agregar.innerHTML = `
+        <i class="fa-solid fa-circle-plus"></i>
+        <span>Agregar documento</span>
+    `;
+
+    agregar.onclick = subirDocumento;
+
+    $("listaDocumentos").appendChild(agregar);
+}
+
+function subirDocumento() {
+    $("archivo").click();
+}
+
+function seleccionarArchivos(evento) {
+
+    Array.from(evento.target.files).forEach(archivo => {
+
+        if (!archivo.type.startsWith("image/") &&
+            archivo.type !== "application/pdf") {
+            return;
+        }
+
+        archivosTemporales.push({
+            vehiculo: actual.id,
+            nombre: archivo.name,
+            url: URL.createObjectURL(archivo)
+        });
+    });
+
+    mostrarDocumentos();
+
+    $("archivo").value = "";
+
+    abrirVentana(
+        "Documentos seleccionados",
+        "<p>Los archivos están disponibles temporalmente en esta sesión. Todavía no se han guardado en Cloudinary.</p>"
+    );
+}
+
+function abrirPestana(nombre) {
+
+    ["historial", "documentos", "detalles", "cobros"].forEach(id => {
+        $(id).classList.toggle("oculto", id !== nombre);
+    });
+
+    if (nombre === "historial") {
+        $("documentos").classList.remove("oculto");
+    }
+
+    document.querySelectorAll("[data-tab]").forEach(boton => {
+        boton.classList.toggle("activo", boton.dataset.tab === nombre);
+    });
+}
+
+function abrirVentana(titulo, contenido) {
+    $("tituloVentana").textContent = titulo;
+    $("contenidoVentana").innerHTML = contenido;
+    $("ventana").showModal();
+}
+
+function verAlertas() {
+
+    abrirVentana("Notificaciones", `
+        <div class="alerta">
+            <b>XXX-123 · Chevrolet Aveo</b><br>
+            Pendiente de cobro: $48,500 MXN.
+        </div>
+
+        <p>
+            <i class="fa-solid fa-calendar-check"></i>
+            Seguimiento mensual de unidades sin nuevos siniestros.
+        </p>
+
+        <small>Alertas de demostración.</small>
+    `);
+}
+
+function verMenu() {
+
+    abrirVentana("Menú principal", `
+        <button class="btn-azul" onclick="cerrarYBuscar()">
+            Consultar vehículos
+        </button>
+
+        <button class="btn-azul" onclick="cerrarYComparar()">
+            Verificar coincidencia de siniestros
+        </button>
+
+        <p>Registro de vehículos y administración empresarial:
+        pendientes de conexión a Firebase.</p>
+    `);
+}
+
+function cerrarYBuscar() {
+    $("ventana").close();
+    $("buscar").focus();
+}
+
+function cerrarYComparar() {
+
+    $("ventana").close();
+
+    abrirVentana("Verificar siniestro", `
+        <p>Introduce las placas de ambos vehículos.</p>
+
+        <input id="placasA" placeholder="Primer vehículo"
+            style="width:100%;padding:12px;margin-bottom:10px"
+            value="${actual.placas}">
+
+        <input id="placasB" placeholder="Segundo vehículo"
+            style="width:100%;padding:12px;margin-bottom:10px">
+
+        <button class="btn-azul" onclick="verificarCoincidencia()">
+            Verificar historial
+        </button>
+
+        <div id="resultadoCoincidencia"></div>
+    `);
+}
+
+function verificarCoincidencia() {
+
+    const a = vehiculos.find(v =>
+        normalizar(v.placas) === normalizar($("placasA").value)
+    );
+
+    const b = vehiculos.find(v =>
+        normalizar(v.placas) === normalizar($("placasB").value)
+    );
+
+    const resultado = $("resultadoCoincidencia");
+
+    if (!a || !b || a.id === b.id) {
+        resultado.textContent = "Introduce dos vehículos registrados y diferentes.";
+        return;
+    }
+
+    const hoy = new Date();
+    const limite = new Date(hoy.getTime() - 365 * 86400000);
+
+    const coincidencia = siniestros.find(s => {
+        const fecha = new Date(s.fecha + "T12:00:00");
+
+        return s.vehiculos.includes(a.id)
+            && s.vehiculos.includes(b.id)
+            && fecha >= limite
+            && fecha <= hoy;
+    });
+
+    if (coincidencia) {
+
+        resultado.innerHTML = `
+            <div class="alerta">
+                <b>ALERTA DE COINCIDENCIA</b><br><br>
+                Estos vehículos ya tuvieron un accidente entre sí.<br><br>
+                Fecha: ${fechaMX(coincidencia.fecha)}<br>
+                Folio: ${coincidencia.folio}<br><br>
+                Requiere revisión del administrador antes de registrar otro siniestro.
+            </div>
+        `;
+
+    } else {
+
+        resultado.textContent =
+            "Sin coincidencias en los últimos 365 días dentro de los datos de demostración.";
+    }
+}
+
+mostrarVehiculo(vehiculos[0]);
+
+</script>
+
+</body>
+</html>
