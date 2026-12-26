@@ -1094,6 +1094,18 @@ dialog h3 {
 
     </a>
 
+    <button type="button" class="acceso"
+
+            style="grid-column:1/-1;border:0;background:var(--rojo);padding:12px"
+
+            onclick="registrarSiniestro()">
+
+        <i class="fa-solid fa-car-burst" style="display:inline;font-size:18px;margin:0 6px 0 0"></i>
+
+        Registrar siniestro
+
+    </button>
+
 </div>
 
 <div class="modos">
@@ -1374,13 +1386,25 @@ dialog h3 {
 
 <section id="historial">
 
-    <h3>
+    <div class="encabezado-seccion">
 
-        <i class="fa-solid fa-clipboard-list"></i>
+        <h3>
 
-        Historial de Siniestros
+            <i class="fa-solid fa-clipboard-list"></i>
 
-    </h3>
+            Historial de Siniestros
+
+        </h3>
+
+        <button type="button" class="btn-verde" style="background:var(--rojo)"
+
+                onclick="registrarSiniestro()">
+
+            <i class="fa-solid fa-circle-plus"></i> Registrar
+
+        </button>
+
+    </div>
 
     <div id="listaSiniestros"></div>
 
@@ -1503,6 +1527,8 @@ let vehiculos = [];
 let siniestros = [];
 
 let actual = null;
+
+let vehiculoDeRegreso = new URLSearchParams(location.search).get("vehiculo") || "";
 
 let modo = "placas";
 
@@ -1680,7 +1706,9 @@ function cargarFirebase() {
 
         datos => {
 
-            const anterior = actual?.id;
+            const anterior = actual?.id || vehiculoDeRegreso;
+
+            vehiculoDeRegreso = "";
 
             vehiculos = datos.docs.map(documento => {
 
@@ -1859,6 +1887,22 @@ function cargarFirebase() {
                     lugar: s.lugar || "",
 
                     descripcion: s.descripcion || "",
+
+                    chofer: s.chofer || s.conductor || "",
+
+                    conductores: s.conductores || {},
+
+                    vehiculoPrincipal: s.vehiculoPrincipal || "",
+
+                    contrarioExterno: s.contrarioExterno || null,
+
+                    fotos: Array.isArray(s.fotos)
+
+                        ? s.fotos.filter(f => f && typeof f.vehiculoId === "string"
+
+                            && typeof f.documentoId === "string" && f.vehiculoId && f.documentoId)
+
+                        : [],
 
                     monto: Number(s.monto) || 0
 
@@ -2312,15 +2356,135 @@ async function guardarRecordatorio() {
 
 }
 
+function registrarSiniestro() {
+
+    const id = actual?.id;
+
+    window.location.href = "./siniestros.html" +
+
+        (id ? "?vehiculo=" + encodeURIComponent(id) : "");
+
+}
+
+function choferDelSiniestro(s, id) {
+
+    if (s.conductores && Object.prototype.hasOwnProperty.call(s.conductores, id)) {
+
+        return s.conductores[id] || "Sin registro";
+
+    }
+
+    return !s.vehiculoPrincipal || s.vehiculoPrincipal === id
+
+        ? (s.chofer || "Sin registro") : "Sin registro";
+
+}
+
+function contrarioDelSiniestro(s, id) {
+
+    const registrado = vehiculos.find(v => s.vehiculos.includes(v.id) && v.id !== id);
+
+    if (registrado) return registrado;
+
+    if (s.contrarioExterno) return {
+
+        marca: s.contrarioExterno.nombre || "Vehículo externo",
+
+        modelo: "",
+
+        placas: s.contrarioExterno.placas || "Sin registro",
+
+        aseguradora: "Sin registro"
+
+    };
+
+    return {
+
+        marca: "Sin otro vehículo registrado",
+
+        modelo: "",
+
+        placas: "—",
+
+        aseguradora: "Sin registro"
+
+    };
+
+}
+
+function mostrarFotoSiniestro(foto, caja, miniatura) {
+
+    if (!foto?.vehiculoId || !foto?.documentoId) return;
+
+    obtenerArchivo(foto.vehiculoId, foto.documentoId).then(url => {
+
+        if (!caja.isConnected) return;
+
+        const img = document.createElement("img");
+
+        img.alt = "Fotografía del siniestro";
+
+        img.referrerPolicy = "no-referrer";
+
+        img.style.cssText = miniatura
+
+            ? "width:60px;height:60px;object-fit:cover;border-radius:8px;display:block"
+
+            : "width:100%;max-height:260px;object-fit:contain;border-radius:8px;display:block";
+
+        img.onload = () => {
+
+            if (!caja.isConnected) return;
+
+            caja.replaceChildren(img);
+
+            if (!miniatura) {
+
+                const enlace = document.createElement("a");
+
+                enlace.href = url;
+
+                enlace.target = "_blank";
+
+                enlace.rel = "noopener noreferrer";
+
+                enlace.textContent = "Abrir fotografía";
+
+                enlace.style.cssText = "display:block;color:#0649cf;font-weight:bold;font-size:13px;margin:7px 0 14px";
+
+                caja.appendChild(enlace);
+
+            }
+
+        };
+
+        img.onerror = () => {
+
+            if (!miniatura && caja.isConnected) caja.textContent = "No se pudo mostrar la fotografía.";
+
+        };
+
+        img.src = url;
+
+    }).catch(error => {
+
+        console.error("Foto de siniestro:",error);
+
+        if (!miniatura && caja.isConnected) caja.textContent = "Fotografía no disponible.";
+
+    });
+
+}
+
 function mostrarHistorial(historial) {
 
-    $("listaSiniestros").innerHTML = "";
+    const lista = $("listaSiniestros");
+
+    lista.replaceChildren();
 
     if (!historialCargado) {
 
-        $("listaSiniestros").textContent =
-
-            "Historial no disponible.";
+        lista.textContent = "Historial no disponible.";
 
         return;
 
@@ -2328,139 +2492,133 @@ function mostrarHistorial(historial) {
 
     if (!historial.length) {
 
-        $("listaSiniestros").textContent =
-
-            "Sin siniestros registrados.";
+        lista.textContent = "Sin siniestros registrados.";
 
         return;
 
     }
 
+    const id = actual.id;
+
     historial.forEach(s => {
 
-        const contrario = vehiculos.find(v =>
+        const contrario = contrarioDelSiniestro(s, id);
 
-            s.vehiculos.includes(v.id)
-
-            && v.id !== actual.id
-
-        ) || {
-
-            marca: "Vehículo",
-
-            modelo: "no disponible",
-
-            placas: "Sin registro",
-
-            aseguradora: "Sin registro"
-
-        };
+        const chofer = choferDelSiniestro(s, id);
 
         const fila = document.createElement("div");
 
         fila.className = "siniestro";
 
+        fila.setAttribute("role","button");
+
+        fila.tabIndex = 0;
+
         fila.innerHTML = `
 
-            <i class="fa-solid fa-car-burst"></i>
+            <div class="foto-siniestro" style="flex:0 0 auto;color:var(--rojo);font-size:24px">
+
+                <i class="fa-solid fa-car-burst"></i>
+
+            </div>
 
             <div class="siniestro-info">
 
                 <strong>${escapar(s.folio)}</strong>
 
-                <small>${fechaMX(s.fecha)}</small>
+                <small><b>Fecha:</b> ${fechaMX(s.fecha)}</small>
 
-                <small>
+                <small><b>Chofer:</b> ${escapar(chofer)}</small>
 
-                    Contra: ${escapar(contrario.marca)}
+                <small>Contra: ${escapar(contrario.marca)} ${escapar(contrario.modelo)}</small>
 
-                    ${escapar(contrario.modelo)}
+                <small>Placas: ${escapar(contrario.placas)}</small>
 
-                </small>
-
-                <small>
-
-                    Placas: ${escapar(contrario.placas)}
-
-                </small>
+                ${s.fotos.length ? "<small>Fotos: " + s.fotos.length + "</small>" : ""}
 
             </div>
 
-            <span class="etiqueta ${
-
-                s.estado === "Cerrado"
-
-                ? "cerrado"
-
-                : "pendiente"
-
-            }">
+            <span class="etiqueta ${s.estado === "Cerrado" ? "cerrado" : "pendiente"}">
 
                 ${escapar(s.estado)}
 
             </span>
 
-            <i class="fa-solid fa-chevron-right"
-
-               style="font-size:12px;color:#334155"></i>
+            <i class="fa-solid fa-chevron-right" style="font-size:12px;color:#334155"></i>
 
         `;
 
-        fila.onclick = () => verSiniestro(s,contrario);
+        fila.onclick = () => verSiniestro(s, contrario, id);
 
-        $("listaSiniestros").appendChild(fila);
+        fila.onkeydown = evento => {
+
+            if (evento.key === "Enter" || evento.key === " ") {
+
+                evento.preventDefault();
+
+                verSiniestro(s, contrario, id);
+
+            }
+
+        };
+
+        lista.appendChild(fila);
+
+        if (s.fotos.length) mostrarFotoSiniestro(s.fotos[0], fila.querySelector(".foto-siniestro"), true);
 
     });
 
 }
 
-function verSiniestro(s,contrario) {
+function verSiniestro(s, contrario, id) {
 
     abrirVentana(s.folio,`
 
         <p><b>Fecha:</b> ${fechaMX(s.fecha)}</p>
 
-        <p><b>Lugar:</b> ${escapar(s.lugar)}</p>
+        <p><b>Chofer:</b> ${escapar(choferDelSiniestro(s,id))}</p>
 
-        <p><b>Vehículo contrario:</b>
+        <p><b>Lugar:</b> ${escapar(s.lugar || "Sin registro")}</p>
 
-            ${escapar(contrario.marca)}
+        <p><b>Vehículo contrario:</b> ${escapar(contrario.marca)} ${escapar(contrario.modelo)}</p>
 
-            ${escapar(contrario.modelo)}
+        <p><b>Placas:</b> ${escapar(contrario.placas)}</p>
 
-        </p>
+        <p><b>Aseguradora:</b> ${escapar(contrario.aseguradora)}</p>
 
-        <p><b>Placas:</b>
+        <p><b>Descripción:</b> ${escapar(s.descripcion || "Sin registro")}</p>
 
-            ${escapar(contrario.placas)}
+        <p><b>Monto registrado:</b> ${moneda(s.monto)}</p>
 
-        </p>
+        <p><b>Estado:</b> ${escapar(s.estado)}</p>
 
-        <p><b>Aseguradora:</b>
+        <h3>Fotografías del siniestro</h3>
 
-            ${escapar(contrario.aseguradora)}
-
-        </p>
-
-        <p><b>Descripción:</b>
-
-            ${escapar(s.descripcion)}
-
-        </p>
-
-        <p><b>Monto registrado:</b>
-
-            ${moneda(s.monto)}
-
-        </p>
-
-        <p><b>Estado:</b>
-
-            ${escapar(s.estado)}
-
-        </p>
+        <div id="fotosDeSiniestro"></div>
 
     `);
+
+    const caja = $("fotosDeSiniestro");
+
+    if (!s.fotos.length) {
+
+        caja.textContent = "Sin fotos vinculadas a este siniestro.";
+
+        return;
+
+    }
+
+    for (const foto of s.fotos) {
+
+        const vista = document.createElement("div");
+
+        vista.textContent = "Cargando fotografía...";
+
+        caja.appendChild(vista);
+
+        mostrarFotoSiniestro(foto,vista,false);
+
+    }
 
 }
 
@@ -3026,7 +3184,389 @@ async function mostrarDocumentos() {
 
 function subirDocumento() {
 
-    window.location.href = "./vehiculos.html";
+    if (!actual || !auth.currentUser) {
+
+        alert("Selecciona un vehículo e inicia sesión.");
+
+        return;
+
+    }
+
+    // El expediente siempre pertenece al vehículo ya registrado.
+
+    const vehiculoId = actual.id;
+
+    const propietario = auth.currentUser.uid;
+
+    const unidad = [actual.marca, actual.modelo, actual.placas].filter(Boolean).join(" · ");
+
+    const categorias = {
+
+        foto_vehiculo: "Fotografía del vehículo",
+
+        foto_siniestro: "Fotografía del siniestro",
+
+        poliza: "Póliza de seguro",
+
+        tarjeta_circulacion: "Tarjeta de circulación",
+
+        identificacion: "Identificación",
+
+        factura: "Factura",
+
+        presupuesto: "Presupuesto",
+
+        comprobante_pago: "Comprobante de pago",
+
+        otro: "Otro documento"
+
+    };
+
+    abrirVentana("Agregar al expediente", `
+
+        <p style="font-weight:bold;color:var(--marino)">${escapar(unidad)}</p>
+
+        <form id="expedienteCarga" style="display:grid;gap:10px">
+
+            <label for="expedienteCategoria">Tipo de archivo</label>
+
+            <select id="expedienteCategoria" required
+
+                style="width:100%;padding:11px;border:1px solid var(--borde);border-radius:8px">
+
+                ${Object.entries(categorias).map(([id, nombre]) =>
+
+                    '<option value="' + id + '">' + escapar(nombre) + '</option>'
+
+                ).join("")}
+
+            </select>
+
+            <label for="expedienteArchivos">Seleccionar fotos o documentos</label>
+
+            <input id="expedienteArchivos" type="file" multiple
+
+                accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
+
+                style="width:100%;padding:10px;border:1px solid var(--borde);border-radius:8px">
+
+            <small>JPG, PNG, WebP o PDF, hasta 10 MB por archivo.</small>
+
+            <div id="expedienteAvance" role="status" aria-live="polite"
+
+                style="font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere"></div>
+
+            <button class="btn-azul" id="expedienteEnviar" type="submit">
+
+                <i class="fa-solid fa-cloud-arrow-up"></i> Guardar en este expediente
+
+            </button>
+
+        </form>
+
+    `);
+
+    const ventana = $("ventana");
+
+    const form = $("expedienteCarga");
+
+    const selector = $("expedienteArchivos");
+
+    const categoria = $("expedienteCategoria");
+
+    const avance = $("expedienteAvance");
+
+    const enviar = $("expedienteEnviar");
+
+    const cerrar = ventana.querySelector(":scope > button");
+
+    let ocupado = false;
+
+    let pendientes = [];
+
+    let guardados = 0;
+
+    function bloquearEscape(evento) {
+
+        if (ocupado) evento.preventDefault();
+
+    }
+
+    ventana.addEventListener("cancel", bloquearEscape);
+
+    ventana.addEventListener("close", () => {
+
+        ventana.removeEventListener("cancel", bloquearEscape);
+
+        if (cerrar) cerrar.disabled = false;
+
+    }, { once: true });
+
+    async function apiDocumento(ruta, datos) {
+
+        const usuario = auth.currentUser;
+
+        if (!usuario || usuario.uid !== propietario || usuario.uid !== SUPERADMIN) {
+
+            throw new Error("Tu sesión cambió. Inicia sesión nuevamente.");
+
+        }
+
+        const respuesta = await fetch(ruta, {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type": "application/json",
+
+                Authorization: "Bearer " + await usuario.getIdToken()
+
+            },
+
+            body: JSON.stringify(datos),
+
+            cache: "no-store"
+
+        });
+
+        const json = await respuesta.json().catch(() => ({}));
+
+        if (!respuesta.ok) throw new Error(json.error || json.mensaje || "Error al guardar el archivo.");
+
+        return json;
+
+    }
+
+    form.addEventListener("submit", async evento => {
+
+        evento.preventDefault();
+
+        if (ocupado) return;
+
+        // Conserva la misma unidad y la misma categoría durante toda la carga.
+
+        if (!pendientes.length) {
+
+            const archivos = Array.from(selector.files);
+
+            if (!archivos.length) {
+
+                avance.textContent = "Selecciona al menos un archivo.";
+
+                return;
+
+            }
+
+            const tipo = categoria.value;
+
+            for (const archivo of archivos) {
+
+                const extension = archivo.name.split(".").pop().toLowerCase();
+
+                if (!["jpg", "jpeg", "png", "webp", "pdf"].includes(extension) ||
+
+                    archivo.size === 0 || archivo.size > 10 * 1024 * 1024) {
+
+                    avance.textContent = "Archivo no válido o mayor de 10 MB: " + archivo.name;
+
+                    return;
+
+                }
+
+                if (tipo.startsWith("foto_") && extension === "pdf") {
+
+                    avance.textContent = "Para fotografías selecciona imágenes, no PDF.";
+
+                    return;
+
+                }
+
+            }
+
+            pendientes = archivos.map(archivo => ({
+
+                archivo, tipo, subido: null, intentoRegistro: false
+
+            }));
+
+            guardados = 0;
+
+        }
+
+        ocupado = true;
+
+        enviar.disabled = true;
+
+        selector.disabled = true;
+
+        categoria.disabled = true;
+
+        if (cerrar) cerrar.disabled = true;
+
+        const total = guardados + pendientes.length;
+
+        try {
+
+            while (pendientes.length) {
+
+                const tarea = pendientes[0];
+
+                const archivo = tarea.archivo;
+
+                avance.textContent = "Guardando " + (guardados + 1) + " de " + total + ": " + archivo.name;
+
+                if (!tarea.subido) {
+
+                    const firma = await apiDocumento("/api/firmar-subida", {
+
+                        vehiculoId, categoria: tarea.tipo, nombre: archivo.name
+
+                    });
+
+                    if (!firma.cloud_name || !firma.signature || !firma.api_key ||
+
+                        !firma.public_id || !firma.timestamp || firma.type !== "authenticated") {
+
+                        throw new Error("No se recibió una firma válida.");
+
+                    }
+
+                    const datos = new FormData();
+
+                    datos.append("file", archivo);
+
+                    for (const campo of ["timestamp", "public_id", "type", "overwrite", "signature", "api_key"]) {
+
+                        if (firma[campo] !== undefined) datos.append(campo, String(firma[campo]));
+
+                    }
+
+                    const respuesta = await fetch(
+
+                        "https://api.cloudinary.com/v1_1/" +
+
+                        encodeURIComponent(firma.cloud_name) + "/auto/upload",
+
+                        { method: "POST", body: datos }
+
+                    );
+
+                    const resultado = await respuesta.json().catch(() => ({}));
+
+                    if (!respuesta.ok || !resultado.public_id || !resultado.resource_type) {
+
+                        throw new Error(resultado.error?.message || "No se pudo subir el archivo.");
+
+                    }
+
+                    tarea.subido = {
+
+                        vehiculoId,
+
+                        categoria: tarea.tipo,
+
+                        nombre: archivo.name,
+
+                        public_id: resultado.public_id,
+
+                        resource_type: resultado.resource_type
+
+                    };
+
+                }
+
+                // Si se interrumpió el registro después de subir, primero comprueba si ya quedó guardado.
+
+                let registrado = false;
+
+                if (tarea.intentoRegistro) {
+
+                    const { getDocs } = await import(
+
+                        "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js"
+
+                    );
+
+                    const docs = await getDocs(collection(db, "vehiculos", vehiculoId, "documentos"));
+
+                    registrado = docs.docs.some(d => {
+
+                        const metadatos = d.data();
+
+                        return (metadatos.public_id || metadatos.publicId ||
+
+                            metadatos.cloudinaryPublicId) === tarea.subido.public_id;
+
+                    });
+
+                }
+
+                if (!registrado) {
+
+                    tarea.intentoRegistro = true;
+
+                    const registro = await apiDocumento("/api/guardar-documento", tarea.subido);
+
+                    if (registro.estado !== "OK" || !registro.documentoId) {
+
+                        throw new Error(registro.mensaje || "No se confirmó el registro del archivo.");
+
+                    }
+
+                }
+
+                pendientes.shift();
+
+                guardados++;
+
+            }
+
+            avance.style.color = "#087b38";
+
+            avance.textContent = guardados + " archivo(s) guardado(s) en el expediente.";
+
+            selector.value = "";
+
+            enviar.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Guardar más archivos';
+
+        } catch (error) {
+
+            console.error(error);
+
+            avance.style.color = "#ad1428";
+
+            avance.textContent = guardados + " de " + total + " guardados. " +
+
+                (error.message || "Error al subir.") +
+
+                "\nPresiona Reintentar para continuar con los archivos pendientes.";
+
+            enviar.textContent = "Reintentar pendientes";
+
+        } finally {
+
+            ocupado = false;
+
+            enviar.disabled = false;
+
+            selector.disabled = pendientes.length > 0;
+
+            categoria.disabled = pendientes.length > 0;
+
+            if (cerrar) cerrar.disabled = false;
+
+            if (guardados > 0 && actual?.id === vehiculoId) {
+
+                mostrarDocumentos();
+
+                abrirPestana("documentos");
+
+            }
+
+        }
+
+    });
 
 }
 
@@ -3205,6 +3745,18 @@ function verMenu() {
             <i class="fa-solid fa-gear"></i>
 
             Panel administrativo
+
+        </button>
+
+        <button class="btn-azul"
+
+                style="background:#d71930"
+
+                onclick="registrarSiniestro()">
+
+            <i class="fa-solid fa-car-burst"></i>
+
+            Registrar siniestro
 
         </button>
 
@@ -3433,6 +3985,8 @@ Object.assign(window,{
     guardarRecordatorio,
 
     subirDocumento,
+
+    registrarSiniestro,
 
     verAlertas,
 
