@@ -1,0 +1,10 @@
+
+{
+  "name": "mi-asistente-asegurado",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "cloudinary": "^2.7.0",
+    "firebase-admin": "^13.0.0"
+  }
+}
