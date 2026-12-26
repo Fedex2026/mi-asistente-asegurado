@@ -1,0 +1,827 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061b3d">
+
+<title>Administración | Mi Asistente Asegurado</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f0f3f8;
+    color: #061b3d;
+    visibility: hidden;
+}
+
+header {
+    background: #061b3d;
+    color: white;
+    padding: 17px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 34px;
+}
+
+.nombre {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.subtitulo {
+    font-size: 11px;
+    color: #b9cbe5;
+    margin-top: 4px;
+}
+
+.menu {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 20px;
+}
+
+.bienvenida {
+    margin-bottom: 22px;
+}
+
+.bienvenida h1 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.bienvenida p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.usuario {
+    font-size: 12px;
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+.contadores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.contador {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.contador i {
+    font-size: 23px;
+    color: #0649cf;
+}
+
+.numero {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.etiqueta {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.titulo {
+    font-size: 18px;
+    margin: 25px 0 15px;
+}
+
+.modulos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.modulo {
+    background: white;
+    border: 1px solid #e3e9f2;
+    border-radius: 16px;
+    padding: 22px 12px;
+    text-align: center;
+    cursor: pointer;
+    color: #061b3d;
+    text-decoration: none;
+    transition: .2s;
+    font-family: inherit;
+}
+
+.modulo:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px #00000012;
+}
+
+.modulo i {
+    font-size: 29px;
+    margin-bottom: 14px;
+}
+
+.modulo strong {
+    display: block;
+    font-size: 14px;
+}
+
+.modulo small {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 7px;
+    line-height: 1.4;
+}
+
+.principal {
+    background: #0649cf;
+    color: white;
+    border: none;
+}
+
+.principal small {
+    color: #d8e5ff;
+}
+
+.azul {
+    color: #0649cf;
+}
+
+.verde {
+    color: #098447;
+}
+
+.rojo {
+    color: #d52d42;
+}
+
+.naranja {
+    color: #e68a13;
+}
+
+.morado {
+    color: #7851b5;
+}
+
+.acciones {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.boton {
+    flex: 1;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+.volver {
+    background: #061b3d;
+    color: white;
+}
+
+.salir {
+    background: #ffe5e8;
+    color: #b51d32;
+}
+
+.fondoMenu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0007;
+    z-index: 200;
+}
+
+.fondoMenu.activo {
+    display: block;
+}
+
+.menuLateral {
+    position: fixed;
+    right: -340px;
+    top: 0;
+    width: 310px;
+    max-width: 90vw;
+    height: 100dvh;
+    overflow-y: auto;
+    background: white;
+    z-index: 201;
+    transition: .25s;
+    box-shadow: -5px 0 25px #0003;
+}
+
+.menuLateral.activo {
+    right: 0;
+}
+
+.cabeceraMenu {
+    background: #061b3d;
+    color: white;
+    padding: 25px 20px;
+    font-weight: bold;
+}
+
+.opcionMenu {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    border: none;
+    border-bottom: 1px solid #edf0f5;
+    background: white;
+    color: #061b3d;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: left;
+}
+
+.opcionMenu i {
+    width: 22px;
+    color: #0649cf;
+}
+
+.aviso {
+    background: #fff4df;
+    color: #925c0a;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-top: 20px;
+    display: none;
+}
+
+footer {
+    text-align: center;
+    color: #8290a4;
+    font-size: 11px;
+    padding: 25px;
+}
+
+@media (max-width: 750px) {
+
+    main {
+        padding: 15px;
+    }
+
+    .contadores {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .modulos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .contador {
+        padding: 16px;
+    }
+
+    .modulo {
+        padding: 20px 8px;
+    }
+
+    .nombre {
+        font-size: 14px;
+    }
+
+    .bienvenida h1 {
+        font-size: 22px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="marca">
+
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+
+        <div>
+            <div class="nombre">
+                MI ASISTENTE ASEGURADO
+            </div>
+
+            <div class="subtitulo">
+                Panel de administración
+            </div>
+        </div>
+
+    </div>
+
+    <button class="menu" id="abrirMenu" aria-label="Abrir menú">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+</header>
+
+<div class="fondoMenu" id="fondoMenu"></div>
+
+<nav class="menuLateral" id="menuLateral">
+
+    <div class="cabeceraMenu">
+        MI ASISTENTE ASEGURADO
+    </div>
+
+    <a class="opcionMenu" href="./index.html">
+        <i class="fa-solid fa-house"></i>
+        Inicio
+    </a>
+
+    <button class="opcionMenu" data-modulo="vehiculos">
+        <i class="fa-solid fa-car"></i>
+        Registrar vehículo
+    </button>
+
+    <button class="opcionMenu" data-modulo="empresas">
+        <i class="fa-solid fa-building"></i>
+        Empresas
+    </button>
+
+    <button class="opcionMenu" data-modulo="polizas">
+        <i class="fa-solid fa-shield"></i>
+        Pólizas
+    </button>
+
+    <button class="opcionMenu" data-modulo="siniestros">
+        <i class="fa-solid fa-car-burst"></i>
+        Siniestros
+    </button>
+
+    <button class="opcionMenu" data-modulo="documentos">
+        <i class="fa-solid fa-folder-open"></i>
+        Documentos
+    </button>
+
+    <button class="opcionMenu" data-modulo="taller">
+        <i class="fa-solid fa-wrench"></i>
+        Taller
+    </button>
+
+    <button class="opcionMenu" data-modulo="cobros">
+        <i class="fa-solid fa-wallet"></i>
+        Cobros
+    </button>
+
+    <button class="opcionMenu" data-modulo="recordatorios">
+        <i class="fa-solid fa-bell"></i>
+        Recordatorios
+    </button>
+
+    <button class="opcionMenu" id="salirMenu">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Cerrar sesión
+    </button>
+
+</nav>
+
+<main>
+
+    <section class="bienvenida">
+
+        <h1>Panel de administración</h1>
+
+        <p>Control general de vehículos, empresas y siniestros.</p>
+
+        <div class="usuario" id="usuario"></div>
+
+    </section>
+
+    <section class="contadores">
+
+        <div class="contador">
+            <i class="fa-solid fa-car"></i>
+            <div class="numero" id="totalVehiculos">—</div>
+            <div class="etiqueta">Vehículos registrados</div>
+        </div>
+
+        <div class="contador">
+            <i class="fa-solid fa-building"></i>
+            <div class="numero" id="totalEmpresas">—</div>
+            <div class="etiqueta">Empresas registradas</div>
+        </div>
+
+        <div class="contador">
+            <i class="fa-solid fa-wrench" style="color:#e68a13"></i>
+            <div class="numero" id="totalTaller">—</div>
+            <div class="etiqueta">Vehículos en taller</div>
+        </div>
+
+        <div class="contador">
+            <i class="fa-solid fa-wallet" style="color:#098447"></i>
+            <div class="numero" id="totalCobros">—</div>
+            <div class="etiqueta">Cobros pendientes</div>
+        </div>
+
+    </section>
+
+    <h2 class="titulo">Administración de vehículos</h2>
+
+    <section class="modulos">
+
+        <button class="modulo principal" data-modulo="vehiculos">
+            <i class="fa-solid fa-car-side"></i>
+            <strong>Registrar vehículo</strong>
+            <small>Alta de automóvil, datos y fotografías</small>
+        </button>
+
+        <a class="modulo" href="./index.html">
+            <i class="fa-solid fa-magnifying-glass azul"></i>
+            <strong>Consultar vehículos</strong>
+            <small>Buscar por placas, marca o modelo</small>
+        </a>
+
+        <button class="modulo" data-modulo="empresas">
+            <i class="fa-solid fa-building azul"></i>
+            <strong>Registrar empresa</strong>
+            <small>Administrar flotillas empresariales</small>
+        </button>
+
+        <button class="modulo" data-modulo="polizas">
+            <i class="fa-solid fa-shield-halved verde"></i>
+            <strong>Registrar póliza</strong>
+            <small>Aseguradoras, vigencias y renovaciones</small>
+        </button>
+
+        <button class="modulo" data-modulo="siniestros">
+            <i class="fa-solid fa-car-burst rojo"></i>
+            <strong>Registrar siniestro</strong>
+            <small>Accidentes y vehículos involucrados</small>
+        </button>
+
+        <button class="modulo" data-modulo="documentos">
+            <i class="fa-solid fa-camera morado"></i>
+            <strong>Fotos y documentos</strong>
+            <small>Cámara, galería y archivos PDF</small>
+        </button>
+
+        <button class="modulo" data-modulo="taller">
+            <i class="fa-solid fa-screwdriver-wrench naranja"></i>
+            <strong>Control de taller</strong>
+            <small>Reparaciones y seguimiento</small>
+        </button>
+
+        <button class="modulo" data-modulo="cobros">
+            <i class="fa-solid fa-wallet verde"></i>
+            <strong>Control de cobros</strong>
+            <small>Daños, indemnizaciones y pagos</small>
+        </button>
+
+    </section>
+
+    <h2 class="titulo">Control y seguimiento</h2>
+
+    <section class="modulos">
+
+        <button class="modulo" data-modulo="recordatorios">
+            <i class="fa-solid fa-bell naranja"></i>
+            <strong>Recordatorios</strong>
+            <small>Seguimiento mensual y vencimientos</small>
+        </button>
+
+        <button class="modulo" data-modulo="alertas">
+            <i class="fa-solid fa-triangle-exclamation rojo"></i>
+            <strong>Alertas de siniestros</strong>
+            <small>Revisión de coincidencias</small>
+        </button>
+
+        <button class="modulo" data-modulo="reportes">
+            <i class="fa-solid fa-chart-column azul"></i>
+            <strong>Reportes</strong>
+            <small>Estadísticas y exportaciones</small>
+        </button>
+
+        <button class="modulo" data-modulo="usuarios">
+            <i class="fa-solid fa-users-gear morado"></i>
+            <strong>Usuarios</strong>
+            <small>Permisos y administradores</small>
+        </button>
+
+    </section>
+
+    <div class="aviso" id="aviso" role="status"></div>
+
+    <div class="acciones">
+
+        <a class="boton volver" href="./index.html">
+            <i class="fa-solid fa-house"></i>
+            Pantalla principal
+        </a>
+
+        <button class="boton salir" id="cerrarSesion">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Cerrar sesión
+        </button>
+
+    </div>
+
+</main>
+
+<footer>
+    MI ASISTENTE ASEGURADO<br>
+    Administración vehicular empresarial
+</footer>
+
+<script type="module">
+
+import { auth, db } from "./firebase-config.js";
+
+import {
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+    collection,
+    onSnapshot
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const SUPERADMIN = "HupXIR0PJ8Zdl8CtiCQpQfjNyg72";
+
+const $ = id => document.getElementById(id);
+
+let escuchas = [];
+
+function aviso(texto) {
+
+    $("aviso").textContent = texto;
+    $("aviso").style.display = "block";
+
+}
+
+function detenerEscuchas() {
+
+    escuchas.forEach(detener => detener());
+    escuchas = [];
+
+}
+
+onAuthStateChanged(auth, usuario => {
+
+    detenerEscuchas();
+
+    if (!usuario) {
+
+        window.location.replace("./login.html");
+        return;
+
+    }
+
+    if (usuario.uid !== SUPERADMIN) {
+
+        document.body.textContent =
+            "No tienes permisos de administrador.";
+
+        document.body.style.visibility = "visible";
+        return;
+
+    }
+
+    $("usuario").textContent =
+        "Superadministrador: " + usuario.email;
+
+    document.body.style.visibility = "visible";
+
+    cargarContadores();
+
+});
+
+function cargarContadores() {
+
+    const moneda = new Intl.NumberFormat("es-MX", {
+        style: "currency",
+        currency: "MXN"
+    });
+
+    escuchas.push(
+
+        onSnapshot(collection(db, "vehiculos"), datos => {
+
+            let taller = 0;
+
+            datos.forEach(documento => {
+
+                const vehiculo = documento.data();
+
+                if (vehiculo.estado === "En taller") {
+                    taller++;
+                }
+
+            });
+
+            $("totalVehiculos").textContent = datos.size;
+            $("totalTaller").textContent = taller;
+
+        }, error => {
+
+            aviso("No se pudieron consultar los vehículos.");
+            console.error(error);
+
+        })
+
+    );
+
+    escuchas.push(
+
+        onSnapshot(collection(db, "empresas"), datos => {
+
+            $("totalEmpresas").textContent = datos.size;
+
+        }, error => {
+
+            aviso("No se pudieron consultar las empresas.");
+            console.error(error);
+
+        })
+
+    );
+
+    escuchas.push(
+
+        onSnapshot(collection(db, "cobros"), datos => {
+
+            let pendiente = 0;
+
+            datos.forEach(documento => {
+
+                const cobro = documento.data();
+
+                if (cobro.estado === "Pendiente") {
+
+                    const saldo = Number(cobro.saldoPendiente);
+
+                    if (Number.isFinite(saldo) && saldo > 0) {
+                        pendiente += saldo;
+                    }
+
+                }
+
+            });
+
+            $("totalCobros").textContent =
+                moneda.format(pendiente);
+
+        }, error => {
+
+            aviso("No se pudieron consultar los cobros.");
+            console.error(error);
+
+        })
+
+    );
+
+}
+
+function abrirMenu() {
+
+    $("menuLateral").classList.add("activo");
+    $("fondoMenu").classList.add("activo");
+
+}
+
+function cerrarMenu() {
+
+    $("menuLateral").classList.remove("activo");
+    $("fondoMenu").classList.remove("activo");
+
+}
+
+$("abrirMenu").addEventListener("click", abrirMenu);
+$("fondoMenu").addEventListener("click", cerrarMenu);
+
+async function abrirModulo(modulo) {
+
+    cerrarMenu();
+
+    const permitidos = [
+        "vehiculos",
+        "empresas",
+        "polizas",
+        "siniestros",
+        "documentos",
+        "taller",
+        "cobros",
+        "recordatorios",
+        "alertas",
+        "reportes",
+        "usuarios"
+    ];
+
+    if (!permitidos.includes(modulo)) return;
+
+    const archivo = "./" + modulo + ".html";
+
+    try {
+
+        const respuesta = await fetch(archivo, {
+            method: "HEAD",
+            cache: "no-store"
+        });
+
+        if (respuesta.ok) {
+
+            window.location.href = archivo;
+
+        } else {
+
+            aviso("Este módulo todavía está en desarrollo.");
+
+            $("aviso").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+    } catch (error) {
+
+        aviso("No fue posible abrir el módulo. Verifica tu conexión.");
+
+    }
+
+}
+
+document.querySelectorAll("[data-modulo]").forEach(boton => {
+
+    boton.addEventListener("click", () => {
+
+        abrirModulo(boton.dataset.modulo);
+
+    });
+
+});
+
+async function cerrarSesion() {
+
+    try {
+
+        await signOut(auth);
+        window.location.replace("./login.html");
+
+    } catch (error) {
+
+        aviso("No fue posible cerrar sesión.");
+
+    }
+
+}
+
+$("cerrarSesion").addEventListener("click", cerrarSesion);
+$("salirMenu").addEventListener("click", cerrarSesion);
+
+</script>
+
+</body>
+</html>
