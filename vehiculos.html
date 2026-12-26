@@ -3,68 +3,55 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#061b3d">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vehículos | Mi Asistente Asegurado</title>
-
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#edf1f6;color:#061b3d}
-header{background:#061b3d;color:white;padding:18px;display:flex;align-items:center;gap:15px;position:sticky;top:0;z-index:10}
-header a{color:white;font-size:22px}
-header strong{font-size:15px}
+header{background:#061b3d;color:white;padding:18px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header a{color:white;font-size:23px}
 header small{display:block;margin-top:5px;color:#b9cbe5}
 main{max-width:950px;margin:auto;padding:15px}
+.tarjeta{background:white;padding:18px;border-radius:14px;margin-bottom:15px}
 h1{font-size:23px}
-h2{font-size:17px;margin:0 0 18px;padding-bottom:13px;border-bottom:1px solid #e3e8ef}
+h2{font-size:17px;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #e3e8ef}
 h2 i{color:#0649cf}
-.tarjeta{background:white;padding:20px;border-radius:14px;margin-bottom:15px}
-.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .completo{grid-column:1/-1}
-label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
-input,select,textarea{width:100%;min-width:0;padding:13px;font-size:16px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;color:#061b3d}
-textarea{min-height:85px;resize:vertical}
-.mayusculas{text-transform:uppercase}
-button,.boton{border:0;border-radius:9px;padding:13px;font-size:14px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none}
-button:disabled{opacity:.5;cursor:wait}
+label{display:block;font-size:13px;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;margin-top:7px;font-size:16px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;color:#061b3d;min-width:0}
+textarea{min-height:80px}
+button,.boton{border:0;border-radius:9px;padding:14px;font-size:14px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none}
+button:disabled{opacity:.5}
 .azul{background:#0649cf;color:white}
 .verde{background:#087b38;color:white}
 .gris{background:#e3e8ef;color:#061b3d}
 .rojo{background:#ffe5e8;color:#b51d32}
 .botones{display:flex;gap:9px;flex-wrap:wrap}
 .botones>*{flex:1}
-.foto{background:#f5f7fa;border:2px dashed #cbd5e1;padding:20px;border-radius:12px;text-align:center}
-.foto>i{font-size:45px;color:#0649cf;padding:8px}
-.nota{font-size:12px;color:#64748b;line-height:1.5}
-.archivo{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #dce3ed;border-radius:10px;margin-top:10px}
-.archivo img{width:70px;height:70px;object-fit:cover;border-radius:8px}
-.archivo i{font-size:27px;color:#0649cf}
-.info{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px}
+.foto{border:2px dashed #cbd5e1;background:#f5f7fa;border-radius:12px;padding:20px;text-align:center;margin-top:15px}
+.foto>i{font-size:42px;color:#0649cf}
+.nota{font-size:12px;color:#64748b}
+.archivo{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #dce3ed;border-radius:10px;margin-top:10px}
+.archivo img{width:65px;height:65px;object-fit:cover;border-radius:8px}
+.info{flex:1;font-size:13px;overflow-wrap:anywhere;min-width:0}
 .info small{display:block;color:#64748b;margin-top:5px}
-.mensaje{padding:14px;border-radius:9px;margin:14px 0;white-space:pre-wrap;font-size:13px}
+.mensaje{padding:14px;border-radius:9px;margin:14px 0;white-space:pre-wrap;font-size:14px}
 .error{background:#ffe5e8;color:#b51d32}
 .exito{background:#dcfce7;color:#087b38}
 .proceso{background:#e7efff;color:#0649cf}
 fieldset{margin:0;padding:0;border:0;min-width:0}
 [hidden]{display:none!important}
-footer{text-align:center;font-size:11px;color:#64748b;padding:25px}
 #guardar{width:100%;padding:17px;font-size:16px}
-@media(max-width:600px){
-main{padding:12px}
-.tarjeta{padding:15px}
-.campos{grid-template-columns:1fr}
-}
+footer{text-align:center;padding:24px;font-size:11px;color:#64748b}
+@media(max-width:600px){main{padding:12px}.campos{grid-template-columns:1fr}.tarjeta{padding:15px}}
 </style>
 </head>
-
 <body>
 
 <header>
-<a href="./index.html" aria-label="Regresar">
-<i class="fa-solid fa-arrow-left"></i>
-</a>
+<a href="./index.html"><i class="fa-solid fa-arrow-left"></i></a>
 <i class="fa-solid fa-shield-halved fa-2x"></i>
 <div>
 <strong>MI ASISTENTE ASEGURADO</strong>
@@ -73,94 +60,51 @@ main{padding:12px}
 </header>
 
 <main>
-
 <p id="acceso">Verificando acceso...</p>
 
-<div id="aplicacion" hidden>
+<div id="app" hidden>
 
-<div class="tarjeta">
-<div class="botones">
-<button type="button" id="nuevo" class="azul">
-<i class="fa-solid fa-car"></i>
-Registrar vehículo
-</button>
-
-<button type="button" id="existente" class="gris">
-<i class="fa-solid fa-camera"></i>
-Subir a vehículo existente
-</button>
-</div>
+<div class="tarjeta botones">
+<button id="nuevo" type="button" class="azul">Registrar vehículo</button>
+<button id="existente" type="button" class="gris">Subir a vehículo existente</button>
 </div>
 
 <form id="formulario">
 
 <section id="seleccion" class="tarjeta" hidden>
 <h2>Seleccionar vehículo</h2>
-<label for="vehiculoExistente">Vehículo registrado</label>
-<select id="vehiculoExistente">
+<select id="unidad">
 <option value="">Seleccionar vehículo</option>
 </select>
 </section>
 
-<fieldset id="datosVehiculo">
-
-<h1>Registrar nuevo vehículo</h1>
+<fieldset id="datos">
 
 <section class="tarjeta">
 <h2><i class="fa-solid fa-building"></i> Empresa</h2>
 <div class="campos">
-
-<div>
-<label>Empresa *</label>
-<input id="empresa" required maxlength="150">
-</div>
-
-<div>
-<label>Número económico</label>
-<input id="economico" maxlength="40" placeholder="ECO-001">
-</div>
-
+<label>Empresa *<input id="empresa" required></label>
+<label>Número económico<input id="economico"></label>
 </div>
 </section>
 
 <section class="tarjeta">
-
 <h2><i class="fa-solid fa-car"></i> Datos del vehículo</h2>
-
 <div class="campos">
 
-<div>
-<label>Placas *</label>
-<input id="placas" required maxlength="15" class="mayusculas" placeholder="XXX-123">
-</div>
+<label>Placas *<input id="placas" required maxlength="15"></label>
 
-<div>
-<label>Número de serie VIN *</label>
-<input id="vin" required minlength="17" maxlength="17" class="mayusculas">
-</div>
+<label>Número de serie VIN *<input id="vin" required minlength="17" maxlength="17"></label>
 
-<div>
-<label>Marca *</label>
-<input id="marca" required maxlength="60" placeholder="Chevrolet">
-</div>
+<label>Marca *<input id="marca" required></label>
 
-<div>
-<label>Submarca / Modelo *</label>
-<input id="modelo" required maxlength="60" placeholder="Aveo">
-</div>
+<label>Submarca / Modelo *<input id="modelo" required></label>
 
-<div>
-<label>Año *</label>
-<input id="anio" type="number" min="1900" required>
-</div>
+<label>Año *<input id="anio" type="number" min="1900" required></label>
 
-<div>
-<label>Color *</label>
-<input id="color" required maxlength="40">
-</div>
+<label>Color *<input id="color" required></label>
 
-<div>
-<label>Tipo de vehículo</label>
+<label>Tipo de vehículo
 <select id="tipo">
 <option>Automóvil</option>
 <option>Camioneta</option>
@@ -169,34 +113,22 @@ Subir a vehículo existente
 <option>Motocicleta</option>
 <option>Otro</option>
 </select>
-</div>
+</label>
 
-<div>
-<label>Kilometraje</label>
-<input id="kilometraje" type="number" min="0">
-</div>
+<label>Kilometraje<input id="kilometraje" type="number" min="0"></label>
 
-<div class="completo">
-<label>Propietario *</label>
-<input id="propietario" required maxlength="150">
-</div>
+<label class="completo">Propietario *<input id="propietario" required></label>
 
 </div>
 </section>
 
 <section class="tarjeta">
-
-<h2><i class="fa-solid fa-shield-halved"></i> Datos del seguro</h2>
-
+<h2><i class="fa-solid fa-shield-halved"></i> Seguro</h2>
 <div class="campos">
 
-<div class="completo">
-<label>Nombre del asegurado</label>
-<input id="asegurado" maxlength="150">
-</div>
+<label class="completo">Asegurado<input id="asegurado"></label>
 
-<div>
-<label>Aseguradora</label>
+<label>Aseguradora
 <select id="aseguradora">
 <option value="">Seleccionar</option>
 <option>GNP</option>
@@ -216,44 +148,26 @@ Subir a vehículo existente
 <option>Otra</option>
 <option>Sin seguro</option>
 </select>
-</div>
+</label>
 
-<div id="campoOtra" hidden>
-<label>Otra aseguradora</label>
-<input id="otraAseguradora" maxlength="100">
-</div>
+<label id="otra" hidden>Otra aseguradora<input id="otraAseguradora"></label>
 
-<div>
-<label>Número de póliza</label>
-<input id="poliza" maxlength="80">
-</div>
+<label>Número de póliza<input id="poliza"></label>
 
-<div>
-<label>Número de inciso</label>
-<input id="inciso" maxlength="40">
-</div>
+<label>Inciso<input id="inciso"></label>
 
-<div>
-<label>Inicio de vigencia</label>
-<input id="inicioVigencia" type="date">
-</div>
+<label>Inicio de vigencia<input id="inicioVigencia" type="date"></label>
 
-<div>
-<label>Fin de vigencia</label>
-<input id="finVigencia" type="date">
-</div>
+<label>Fin de vigencia<input id="finVigencia" type="date"></label>
 
 </div>
 </section>
 
 <section class="tarjeta">
-
 <h2><i class="fa-solid fa-wrench"></i> Estado del vehículo</h2>
-
 <div class="campos">
 
-<div class="completo">
-<label>Estado actual</label>
+<label>Estado
 <select id="estado">
 <option>En operación</option>
 <option>En taller</option>
@@ -262,17 +176,11 @@ Subir a vehículo existente
 <option>Pérdida total</option>
 <option>Baja de flotilla</option>
 </select>
-</div>
+</label>
 
-<div class="completo">
-<label>Motivo del estado</label>
-<input id="motivo" maxlength="250" placeholder="Pendiente de pago de daños">
-</div>
+<label>Motivo<input id="motivo" placeholder="Pendiente de pago de daños"></label>
 
-<div class="completo">
-<label>Observaciones</label>
-<textarea id="observaciones" maxlength="2000"></textarea>
-</div>
+<label class="completo">Observaciones<textarea id="observaciones"></textarea></label>
 
 </div>
 </section>
@@ -283,8 +191,7 @@ Subir a vehículo existente
 
 <h2><i class="fa-solid fa-camera"></i> Fotografías y documentos</h2>
 
-<label>Tipo de documento</label>
-
+<label>Tipo de archivo
 <select id="categoria">
 <option value="foto_vehiculo">Fotografía del vehículo</option>
 <option value="poliza">Póliza de seguro</option>
@@ -296,62 +203,609 @@ Subir a vehículo existente
 <option value="comprobante_pago">Comprobante de pago</option>
 <option value="otro">Otro documento</option>
 </select>
-
-<br><br>
+</label>
 
 <div class="foto">
-
 <i class="fa-solid fa-camera"></i>
-
-<p>Agrega fotografías o documentos</p>
+<p>Agregar fotografías o documentos</p>
 
 <div class="botones">
-
-<button type="button" class="azul" id="tomar">
-<i class="fa-solid fa-camera"></i>
-Tomar foto
+<button type="button" id="tomar" class="azul">
+<i class="fa-solid fa-camera"></i> Tomar foto
 </button>
 
-<button type="button" class="verde" id="elegir">
-<i class="fa-solid fa-images"></i>
-Galería / PDF
+<button type="button" id="elegir" class="verde">
+<i class="fa-solid fa-images"></i> Galería / PDF
 </button>
+</div>
+
+<p class="nota">JPG, PNG, WEBP y PDF. Máximo 10 MB.</p>
 
 </div>
 
-<p class="nota">
-JPG, PNG, WEBP y PDF. Máximo 10 MB por archivo.
-</p>
+<input id="camara" type="file" accept="image/*" capture="environment" hidden>
 
-</div>
-
-<input type="file" id="camara" accept="image/*" capture="environment" hidden>
-
-<input type="file" id="archivos" accept="image/jpeg,image/png,image/webp,application/pdf" multiple hidden>
+<input id="archivos" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple hidden>
 
 <div id="pendientes"></div>
 
 </section>
 
-<section class="tarjeta" id="documentosGuardados" hidden>
-
-<h2><i class="fa-solid fa-folder-open"></i> Documentos guardados</h2>
-
+<section class="tarjeta" id="documentos" hidden>
+<h2>Documentos guardados</h2>
 <div id="listaDocumentos"></div>
-
 </section>
 
 <div id="mensaje" class="mensaje" role="status" hidden></div>
 
-<button type="submit" id="guardar" class="verde" disabled>
-<i class="fa-solid fa-cloud-arrow-up"></i>
-Guardar vehículo y fotografías
-</button>
+<button id="guardar" type="submit" class="verde" disabled>Guardar vehículo y fotografías</button>
 
 </form>
 
-<br>
-
-<div class="botones">
+<p class="botones">
 <a href="./index.html" class="boton azul">Inicio</a>
-<a href="./admin.html" class="boton gris">
+<a href="./admin.html" class="boton gris">Administración</a>
+</p>
+
+</div>
+</main>
+
+<footer>MI ASISTENTE ASEGURADO</footer>
+
+<script>
+setTimeout(()=>{
+const acceso=document.getElementById("acceso");
+if(acceso.textContent==="Verificando acceso..."&&!acceso.hidden){
+acceso.textContent="No se pudo completar la conexión. Recarga la página.";
+}
+},15000);
+</script>
+
+<script type="module">
+
+import {auth,db} from "./firebase-config.js";
+
+import {onAuthStateChanged}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+doc,collection,getDocs,getDoc,runTransaction,serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const ADMIN="HupXIR0PJ8Zdl8CtiCQpQfjNyg72";
+const $=id=>document.getElementById(id);
+const valor=id=>$(id).value.trim();
+
+let vehiculos=[];
+let archivos=[];
+let modo="nuevo";
+let unidad="";
+let ocupado=false;
+
+function mensaje(texto,tipo="proceso"){
+$("mensaje").hidden=false;
+$("mensaje").className="mensaje "+tipo;
+$("mensaje").textContent=texto;
+}
+
+function actualizar(){
+$("datos").hidden=modo==="existente";
+$("datos").disabled=ocupado||modo==="existente";
+$("seleccion").hidden=modo==="nuevo";
+$("nuevo").className=modo==="nuevo"?"azul":"gris";
+$("existente").className=modo==="existente"?"azul":"gris";
+
+["nuevo","existente","unidad","tomar","elegir","categoria"].forEach(id=>{
+$(id).disabled=ocupado;
+});
+
+$("guardar").disabled=ocupado||
+auth.currentUser?.uid!==ADMIN||
+(modo==="existente"&&(!unidad||!archivos.length));
+
+$("guardar").textContent=ocupado
+?"Procesando..."
+:modo==="nuevo"
+?"Guardar vehículo y fotografías"
+:"Subir fotografías y documentos";
+}
+
+function opciones(){
+$("unidad").replaceChildren(new Option("Seleccionar vehículo",""));
+
+vehiculos.forEach(v=>{
+$("unidad").appendChild(new Option(
+`${v.placas || ""} · ${v.marca || ""} ${v.modelo || ""}`,v.id
+));
+});
+
+$("unidad").value=unidad;
+}
+
+onAuthStateChanged(auth,async usuario=>{
+
+if(!usuario){
+location.replace("./login.html");
+return;
+}
+
+if(usuario.uid!==ADMIN){
+$("app").hidden=true;
+$("acceso").hidden=false;
+$("acceso").textContent="Acceso no autorizado.";
+return;
+}
+
+$("acceso").hidden=true;
+$("app").hidden=false;
+actualizar();
+
+try{
+const datos=await getDocs(collection(db,"vehiculos"));
+
+vehiculos=datos.docs.map(d=>({...d.data(),id:d.id}));
+opciones();
+
+}catch(e){
+mensaje("No se pudieron consultar los vehículos.","error");
+}
+
+},()=>{
+$("acceso").hidden=false;
+$("acceso").textContent="Error al verificar la sesión.";
+});
+
+$("anio").max=new Date().getFullYear()+1;
+
+$("aseguradora").onchange=()=>{
+const otra=valor("aseguradora")==="Otra";
+$("otra").hidden=!otra;
+$("otraAseguradora").required=otra;
+};
+
+function limpiar(){
+archivos.forEach(a=>{
+if(a.preview)URL.revokeObjectURL(a.preview);
+});
+archivos=[];
+mostrarArchivos();
+}
+
+function cambiar(nuevoModo){
+if(ocupado||modo===nuevoModo)return;
+
+if(archivos.length&&!confirm("¿Descartar archivos pendientes?"))return;
+
+limpiar();
+modo=nuevoModo;
+unidad="";
+$("unidad").value="";
+$("documentos").hidden=true;
+$("mensaje").hidden=true;
+actualizar();
+}
+
+$("nuevo").onclick=()=>cambiar("nuevo");
+$("existente").onclick=()=>cambiar("existente");
+
+$("unidad").onchange=()=>{
+
+if(archivos.length&&!confirm("¿Descartar archivos pendientes?")){
+$("unidad").value=unidad;
+return;
+}
+
+limpiar();
+unidad=valor("unidad");
+actualizar();
+cargarDocumentos();
+};
+
+$("tomar").onclick=()=>$("camara").click();
+$("elegir").onclick=()=>$("archivos").click();
+
+$("camara").onchange=seleccionar;
+$("archivos").onchange=seleccionar;
+
+function seleccionar(e){
+
+const categoria=valor("categoria");
+
+for(const archivo of e.target.files){
+
+if(!["image/jpeg","image/png","image/webp","application/pdf"].includes(archivo.type)){
+mensaje("Formato no permitido: "+archivo.name,"error");
+continue;
+}
+
+if(!archivo.size||archivo.size>10485760){
+mensaje("El archivo supera el tamaño permitido.","error");
+continue;
+}
+
+if(categoria.startsWith("foto_")&&archivo.type==="application/pdf"){
+mensaje("Selecciona una imagen.","error");
+continue;
+}
+
+archivos.push({
+archivo,categoria,asset:null,
+preview:archivo.type.startsWith("image/")
+?URL.createObjectURL(archivo):null
+});
+
+}
+
+e.target.value="";
+mostrarArchivos();
+actualizar();
+}
+
+function mostrarArchivos(){
+
+$("pendientes").replaceChildren();
+
+archivos.forEach(a=>{
+
+const fila=document.createElement("div");
+fila.className="archivo";
+
+if(a.preview){
+const img=document.createElement("img");
+img.src=a.preview;
+img.alt="Fotografía seleccionada";
+fila.appendChild(img);
+}
+
+const info=document.createElement("div");
+info.className="info";
+info.textContent=a.archivo.name;
+
+const quitar=document.createElement("button");
+quitar.type="button";
+quitar.className="rojo";
+quitar.textContent="Quitar";
+quitar.disabled=ocupado;
+
+quitar.onclick=()=>{
+if(ocupado)return;
+if(a.preview)URL.revokeObjectURL(a.preview);
+archivos=archivos.filter(x=>x!==a);
+mostrarArchivos();
+actualizar();
+};
+
+fila.append(info,quitar);
+$("pendientes").appendChild(fila);
+
+});
+
+}
+
+async function api(ruta,datos){
+
+const usuario=auth.currentUser;
+
+if(!usuario||usuario.uid!==ADMIN)
+throw new Error("Sesión no autorizada.");
+
+const token=await usuario.getIdToken();
+
+const r=await fetch("/api/"+ruta,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+Authorization:"Bearer "+token
+},
+body:JSON.stringify(datos),
+cache:"no-store"
+});
+
+const d=await r.json();
+
+if(!r.ok){
+const error=new Error(d.error||"Error del servidor");
+error.status=r.status;
+throw error;
+}
+
+return d;
+}
+
+async function subir(a){
+
+if(!a.asset){
+
+const firma=await api("firmar-subida",{});
+
+const carga=new FormData();
+carga.append("file",a.archivo);
+
+for(const k of [
+"api_key","timestamp","public_id","type","overwrite","signature"
+]){
+carga.append(k,String(firma[k]));
+}
+
+const r=await fetch(
+"https://api.cloudinary.com/v1_1/"+
+encodeURIComponent(firma.cloud_name)+"/image/upload",
+{method:"POST",body:carga}
+);
+
+const d=await r.json();
+
+if(!r.ok)throw new Error(d.error?.message||"Error de Cloudinary");
+
+if(d.type!=="authenticated"||
+d.public_id!==firma.public_id||
+d.resource_type!=="image"){
+throw new Error("El archivo no cumple los requisitos de privacidad.");
+}
+
+a.asset=d;
+
+}
+
+try{
+
+await api("guardar-documento",{
+vehiculoId:unidad,
+categoria:a.categoria,
+nombre:a.archivo.name.slice(0,200),
+public_id:a.asset.public_id,
+resource_type:a.asset.resource_type
+});
+
+}catch(e){
+
+if(e.status!==409)throw e;
+
+const id=a.asset.public_id.split("/").pop();
+
+const existente=await getDoc(doc(
+db,"vehiculos",unidad,"documentos",id
+));
+
+if(!existente.exists()||
+existente.data().public_id!==a.asset.public_id||
+existente.data().categoria!==a.categoria){
+throw e;
+}
+
+}
+
+}
+
+async function registrar(){
+
+const vin=valor("vin").toUpperCase();
+const placas=valor("placas").toUpperCase();
+const normal=placas.replace(/[^A-Z0-9]/g,"");
+
+if(!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)){
+throw new Error("El VIN debe tener 17 caracteres válidos.");
+}
+
+if(!normal)throw new Error("Placas inválidas.");
+
+const inicio=valor("inicioVigencia");
+const fin=valor("finVigencia");
+
+if(inicio&&fin&&fin<inicio)throw new Error("Revisa las fechas de vigencia.");
+
+const d={
+empresa:valor("empresa"),
+numeroEconomico:valor("economico"),
+placas,
+placasNormalizadas:normal,
+vin,
+marca:valor("marca"),
+modelo:valor("modelo"),
+anio:Number(valor("anio")),
+color:valor("color"),
+tipo:valor("tipo"),
+kilometraje:valor("kilometraje")?Number(valor("kilometraje")):null,
+propietario:valor("propietario"),
+asegurado:valor("asegurado"),
+aseguradora:valor("aseguradora")==="Otra"
+?valor("otraAseguradora"):valor("aseguradora"),
+poliza:valor("poliza"),
+inciso:valor("inciso"),
+inicioVigencia:inicio,
+finVigencia:fin,
+estado:valor("estado"),
+motivoEstado:valor("motivo"),
+observaciones:valor("observaciones"),
+fotoUrl:"",
+documentos:[],
+siniestrosAnuales:0,
+danosEstimados:0,
+pendienteCobro:0,
+ultimoSiniestro:null,
+recordatorio:true,
+creadoPor:ADMIN,
+creadoEn:serverTimestamp(),
+actualizadoEn:serverTimestamp()
+};
+
+const ref=doc(db,"vehiculos",vin);
+const indice=doc(db,"vehiculosPlacas",normal);
+
+await runTransaction(db,async t=>{
+
+const v=await t.get(ref);
+const p=await t.get(indice);
+
+if(v.exists())throw new Error("VIN duplicado.");
+if(p.exists())throw new Error("Placas duplicadas.");
+
+t.set(ref,d);
+t.set(indice,{vin,creadoEn:serverTimestamp()});
+
+});
+
+unidad=vin;
+vehiculos.push({...d,id:vin});
+modo="existente";
+opciones();
+actualizar();
+
+}
+
+$("formulario").onsubmit=async e=>{
+
+e.preventDefault();
+
+if(ocupado||auth.currentUser?.uid!==ADMIN)return;
+
+ocupado=true;
+actualizar();
+mostrarArchivos();
+
+let cantidad=0;
+
+try{
+
+if(modo==="nuevo"){
+mensaje("Guardando vehículo...");
+await registrar();
+}
+
+if(!unidad)throw new Error("Selecciona un vehículo.");
+
+while(archivos.length){
+
+const a=archivos[0];
+
+mensaje("Subiendo: "+a.archivo.name);
+
+await subir(a);
+
+if(a.preview)URL.revokeObjectURL(a.preview);
+
+archivos.shift();
+cantidad++;
+mostrarArchivos();
+
+}
+
+mensaje("Registro correcto. Archivos guardados: "+cantidad,"exito");
+
+}catch(e){
+
+mensaje(
+(unidad?"Vehículo registrado.\n":"")+
+"Archivos guardados: "+cantidad+"\n"+
+e.message+
+"\nPuedes reintentar los archivos pendientes.",
+"error"
+);
+
+}finally{
+
+ocupado=false;
+actualizar();
+mostrarArchivos();
+
+if(unidad)await cargarDocumentos();
+
+}
+
+};
+
+async function cargarDocumentos(){
+
+const id=unidad;
+
+$("documentos").hidden=!id;
+$("listaDocumentos").replaceChildren();
+
+if(!id)return;
+
+try{
+
+const datos=await getDocs(collection(
+db,"vehiculos",id,"documentos"
+));
+
+if(unidad!==id)return;
+
+if(datos.empty){
+$("listaDocumentos").textContent="Sin documentos guardados.";
+return;
+}
+
+datos.forEach(d=>{
+
+const fila=document.createElement("div");
+fila.className="archivo";
+
+const info=document.createElement("div");
+info.className="info";
+info.textContent=d.data().nombre;
+
+const ver=document.createElement("button");
+ver.type="button";
+ver.className="azul";
+ver.textContent="Ver archivo";
+
+ver.onclick=async()=>{
+
+ver.disabled=true;
+
+try{
+
+const r=await api("consultar-documento",{
+vehiculoId:id,
+documentoId:d.id
+});
+
+if(unidad!==id)return;
+
+const url=new URL(r.url);
+
+if(url.protocol!=="https:")throw new Error("Enlace inválido.");
+
+const enlace=document.createElement("a");
+enlace.href=url.href;
+enlace.target="_blank";
+enlace.rel="noopener noreferrer";
+enlace.className="boton verde";
+enlace.textContent="Abrir archivo";
+
+ver.replaceWith(enlace);
+
+setTimeout(()=>{
+if(enlace.isConnected)enlace.replaceWith(ver);
+},240000);
+
+}catch(e){
+
+mensaje(e.message,"error");
+
+}finally{
+ver.disabled=false;
+}
+
+};
+
+fila.append(info,ver);
+$("listaDocumentos").appendChild(fila);
+
+});
+
+}catch(e){
+
+if(unidad===id){
+$("listaDocumentos").textContent="No se pudieron consultar los documentos.";
+}
+
+}
+
+}
+
+</script>
+</body>
+</html>
