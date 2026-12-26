@@ -1,0 +1,798 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de vehículos | Mi Asistente Asegurado</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #edf1f6;
+    color: #061b3d;
+    visibility: hidden;
+}
+
+header {
+    background: #061b3d;
+    color: white;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header a {
+    color: white;
+    font-size: 23px;
+}
+
+header strong {
+    font-size: 15px;
+}
+
+header small {
+    display: block;
+    margin-top: 5px;
+    color: #b9cbe5;
+}
+
+main {
+    max-width: 950px;
+    margin: auto;
+    padding: 18px;
+}
+
+.tarjeta {
+    background: white;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+h1 {
+    font-size: 24px;
+}
+
+h2 {
+    font-size: 17px;
+    margin: 0 0 20px;
+    border-bottom: 1px solid #e3e8ef;
+    padding-bottom: 13px;
+}
+
+h2 i {
+    color: #0649cf;
+    margin-right: 7px;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.campo {
+    min-width: 0;
+}
+
+.completo {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input, select, textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 13px;
+    font-size: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #061b3d;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #0649cf;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.mayusculas {
+    text-transform: uppercase;
+}
+
+.foto {
+    background: #f5f7fa;
+    border: 2px dashed #cbd5e1;
+    border-radius: 13px;
+    padding: 25px;
+    text-align: center;
+}
+
+.foto i {
+    font-size: 38px;
+    color: #0649cf;
+}
+
+.foto p {
+    font-size: 14px;
+}
+
+.nota {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.botones {
+    display: flex;
+    gap: 12px;
+}
+
+button, .cancelar {
+    border: none;
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+.guardar {
+    background: #087b38;
+    color: white;
+    flex: 2;
+}
+
+.guardar:disabled {
+    opacity: .6;
+}
+
+.cancelar {
+    background: #dfe5ee;
+    color: #061b3d;
+    flex: 1;
+}
+
+.mensaje {
+    display: none;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.error {
+    display: block;
+    background: #ffe5e8;
+    color: #b51d32;
+}
+
+.exito {
+    display: block;
+    background: #dcfce7;
+    color: #087b38;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 11px;
+    padding: 25px;
+}
+
+@media(max-width: 600px) {
+
+    main {
+        padding: 12px;
+    }
+
+    .tarjeta {
+        padding: 16px;
+    }
+
+    .campos {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="./admin.html" aria-label="Regresar">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+    <i class="fa-solid fa-shield-halved fa-2x"></i>
+
+    <div>
+        <strong>MI ASISTENTE ASEGURADO</strong>
+        <small>Registro de vehículos</small>
+    </div>
+</header>
+
+<main>
+
+<h1>Registrar nuevo vehículo</h1>
+
+<p class="nota">
+    Los campos marcados con * son obligatorios.
+</p>
+
+<form id="formulario">
+
+<section class="tarjeta">
+
+    <h2>
+        <i class="fa-solid fa-camera"></i>
+        Fotografía del vehículo
+    </h2>
+
+    <div class="foto">
+        <i class="fa-solid fa-car"></i>
+        <p>Fotografía principal</p>
+        <div class="nota">
+            Disponible cuando conectemos Cloudinary.
+        </div>
+    </div>
+
+</section>
+
+<section class="tarjeta">
+
+    <h2>
+        <i class="fa-solid fa-building"></i>
+        Datos de la empresa
+    </h2>
+
+    <div class="campos">
+
+        <div class="campo">
+            <label for="empresa">Empresa *</label>
+            <input id="empresa" required maxlength="150"
+                   placeholder="Nombre de la empresa">
+        </div>
+
+        <div class="campo">
+            <label for="economico">Número económico</label>
+            <input id="economico" maxlength="40"
+                   placeholder="ECO-001">
+        </div>
+
+    </div>
+
+</section>
+
+<section class="tarjeta">
+
+    <h2>
+        <i class="fa-solid fa-car"></i>
+        Datos del vehículo
+    </h2>
+
+    <div class="campos">
+
+        <div class="campo">
+            <label for="placas">Placas *</label>
+            <input id="placas" class="mayusculas"
+                   maxlength="15" required
+                   placeholder="XXX-123">
+        </div>
+
+        <div class="campo">
+            <label for="vin">Número de serie VIN *</label>
+            <input id="vin" class="mayusculas"
+                   minlength="17" maxlength="17"
+                   required placeholder="17 caracteres">
+        </div>
+
+        <div class="campo">
+            <label for="marca">Marca *</label>
+            <input id="marca" required maxlength="60"
+                   placeholder="Chevrolet">
+        </div>
+
+        <div class="campo">
+            <label for="modelo">Submarca / Modelo *</label>
+            <input id="modelo" required maxlength="60"
+                   placeholder="Aveo">
+        </div>
+
+        <div class="campo">
+            <label for="anio">Año *</label>
+            <input id="anio" type="number"
+                   min="1900" max="2030" required
+                   placeholder="2026">
+        </div>
+
+        <div class="campo">
+            <label for="color">Color *</label>
+            <input id="color" required maxlength="40"
+                   placeholder="Blanco">
+        </div>
+
+        <div class="campo">
+            <label for="tipo">Tipo de vehículo</label>
+            <select id="tipo">
+                <option>Automóvil</option>
+                <option>Camioneta</option>
+                <option>Pickup</option>
+                <option>Camión</option>
+                <option>Motocicleta</option>
+                <option>Otro</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="kilometraje">Kilometraje</label>
+            <input id="kilometraje" type="number"
+                   min="0" placeholder="0">
+        </div>
+
+        <div class="campo completo">
+            <label for="propietario">Propietario *</label>
+            <input id="propietario" required maxlength="150"
+                   placeholder="Nombre o razón social">
+        </div>
+
+    </div>
+
+</section>
+
+<section class="tarjeta">
+
+    <h2>
+        <i class="fa-solid fa-shield-halved"></i>
+        Datos del seguro
+    </h2>
+
+    <div class="campos">
+
+        <div class="campo completo">
+            <label for="asegurado">Nombre del asegurado</label>
+            <input id="asegurado" maxlength="150">
+        </div>
+
+        <div class="campo">
+            <label for="aseguradora">Aseguradora</label>
+            <select id="aseguradora">
+                <option value="">Seleccionar</option>
+                <option>GNP</option>
+                <option>CHUBB</option>
+                <option>AXA</option>
+                <option>Quálitas</option>
+                <option>HDI</option>
+                <option>MAPFRE</option>
+                <option>Zurich</option>
+                <option>ANA Seguros</option>
+                <option>Afirme</option>
+                <option>Banorte</option>
+                <option>BBVA</option>
+                <option>Inbursa</option>
+                <option>General de Seguros</option>
+                <option>Seguros Atlas</option>
+                <option>Otra</option>
+                <option>Sin seguro</option>
+            </select>
+        </div>
+
+        <div class="campo" id="campoOtra" hidden>
+            <label for="otraAseguradora">Otra aseguradora</label>
+            <input id="otraAseguradora" maxlength="100">
+        </div>
+
+        <div class="campo">
+            <label for="poliza">Número de póliza</label>
+            <input id="poliza" maxlength="80">
+        </div>
+
+        <div class="campo">
+            <label for="inciso">Número de inciso</label>
+            <input id="inciso" maxlength="40">
+        </div>
+
+        <div class="campo">
+            <label for="inicioVigencia">Inicio de vigencia</label>
+            <input id="inicioVigencia" type="date">
+        </div>
+
+        <div class="campo">
+            <label for="finVigencia">Fin de vigencia</label>
+            <input id="finVigencia" type="date">
+        </div>
+
+    </div>
+
+</section>
+
+<section class="tarjeta">
+
+    <h2>
+        <i class="fa-solid fa-wrench"></i>
+        Estado del vehículo
+    </h2>
+
+    <div class="campos">
+
+        <div class="campo completo">
+            <label for="estado">Estado actual</label>
+            <select id="estado">
+                <option>En operación</option>
+                <option>En taller</option>
+                <option>Fuera de servicio</option>
+                <option>Robado</option>
+                <option>Pérdida total</option>
+                <option>Baja de flotilla</option>
+            </select>
+        </div>
+
+        <div class="campo completo">
+            <label for="motivo">Motivo del estado</label>
+            <input id="motivo" maxlength="250"
+                   placeholder="Ej. Pendiente de pago de daños">
+        </div>
+
+        <div class="campo completo">
+            <label for="observaciones">Observaciones</label>
+            <textarea id="observaciones"
+                      maxlength="2000"></textarea>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="tarjeta">
+
+    <h2>
+        <i class="fa-solid fa-folder-open"></i>
+        Documentos
+    </h2>
+
+    <p>Póliza de seguro</p>
+    <p>Tarjeta de circulación</p>
+    <p>Factura</p>
+    <p>Identificación</p>
+    <p>Fotografías adicionales</p>
+
+    <div class="nota">
+        La carga de fotografías y PDF se habilitará
+        al configurar Cloudinary.
+    </div>
+
+</section>
+
+<div id="mensaje" class="mensaje" role="status"></div>
+
+<div class="botones">
+
+    <a class="cancelar" href="./admin.html">
+        Cancelar
+    </a>
+
+    <button type="submit" class="guardar"
+            id="guardar" disabled>
+        <i class="fa-solid fa-floppy-disk"></i>
+        Guardar vehículo
+    </button>
+
+</div>
+
+</form>
+
+</main>
+
+<footer>
+    MI ASISTENTE ASEGURADO<br>
+    Administración vehicular empresarial
+</footer>
+
+<script type="module">
+
+import { auth, db } from "./firebase-config.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+    doc,
+    runTransaction,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const SUPERADMIN = "HupXIR0PJ8Zdl8CtiCQpQfjNyg72";
+
+const $ = id => document.getElementById(id);
+
+let usuarioActual = null;
+
+function mensaje(texto, tipo) {
+
+    $("mensaje").textContent = texto;
+    $("mensaje").className = "mensaje " + tipo;
+
+    $("mensaje").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+function valor(id) {
+    return $(id).value.trim();
+}
+
+onAuthStateChanged(auth, usuario => {
+
+    if (!usuario) {
+
+        window.location.replace("./login.html");
+        return;
+
+    }
+
+    if (usuario.uid !== SUPERADMIN) {
+
+        document.body.textContent =
+            "No tienes permisos para registrar vehículos.";
+
+        document.body.style.visibility = "visible";
+        return;
+
+    }
+
+    usuarioActual = usuario;
+
+    document.body.style.visibility = "visible";
+    $("guardar").disabled = false;
+
+});
+
+$("anio").max = new Date().getFullYear() + 1;
+
+$("aseguradora").addEventListener("change", () => {
+
+    const otra = valor("aseguradora") === "Otra";
+
+    $("campoOtra").hidden = !otra;
+    $("otraAseguradora").required = otra;
+
+});
+
+$("formulario").addEventListener("submit", async evento => {
+
+    evento.preventDefault();
+
+    if (!usuarioActual ||
+        auth.currentUser?.uid !== SUPERADMIN) {
+
+        mensaje("No tienes autorización.", "error");
+        return;
+
+    }
+
+    const vin = valor("vin").toUpperCase();
+
+    const placas = valor("placas").toUpperCase();
+
+    const placasNormalizadas =
+        placas.replace(/[^A-Z0-9]/g, "");
+
+    if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)) {
+
+        mensaje(
+            "El VIN debe contener 17 caracteres válidos, sin I, O ni Q.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    if (!placasNormalizadas) {
+
+        mensaje("Introduce placas válidas.", "error");
+        return;
+
+    }
+
+    const inicio = valor("inicioVigencia");
+    const fin = valor("finVigencia");
+
+    if (inicio && fin && fin < inicio) {
+
+        mensaje(
+            "La fecha final no puede ser anterior a la inicial.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    const aseguradora = valor("aseguradora") === "Otra"
+        ? valor("otraAseguradora")
+        : valor("aseguradora");
+
+    const datos = {
+
+        empresa: valor("empresa"),
+        numeroEconomico: valor("economico"),
+
+        placas: placas,
+        placasNormalizadas: placasNormalizadas,
+
+        vin: vin,
+
+        marca: valor("marca"),
+        modelo: valor("modelo"),
+        anio: Number(valor("anio")),
+        color: valor("color"),
+        tipo: valor("tipo"),
+
+        kilometraje: valor("kilometraje")
+            ? Number(valor("kilometraje"))
+            : null,
+
+        propietario: valor("propietario"),
+        asegurado: valor("asegurado"),
+
+        aseguradora: aseguradora,
+        poliza: valor("poliza"),
+        inciso: valor("inciso"),
+
+        inicioVigencia: inicio,
+        finVigencia: fin,
+
+        estado: valor("estado"),
+        motivoEstado: valor("motivo"),
+        observaciones: valor("observaciones"),
+
+        fotoUrl: "",
+        documentos: [],
+
+        siniestrosAnuales: 0,
+        danosEstimados: 0,
+        pendienteCobro: 0,
+        ultimoSiniestro: null,
+
+        creadoPor: usuarioActual.uid,
+        creadoEn: serverTimestamp(),
+        actualizadoEn: serverTimestamp()
+
+    };
+
+    $("guardar").disabled = true;
+    $("guardar").textContent = "Guardando vehículo...";
+
+    try {
+
+        const referencia = doc(db, "vehiculos", vin);
+
+        const indicePlacas = doc(
+            db,
+            "vehiculosPlacas",
+            placasNormalizadas
+        );
+
+        await runTransaction(db, async transaccion => {
+
+            const existente =
+                await transaccion.get(referencia);
+
+            const placaExistente =
+                await transaccion.get(indicePlacas);
+
+            if (existente.exists()) {
+
+                throw new Error("VIN_DUPLICADO");
+
+            }
+
+            if (placaExistente.exists()) {
+
+                throw new Error("PLACAS_DUPLICADAS");
+
+            }
+
+            transaccion.set(referencia, datos);
+
+            transaccion.set(indicePlacas, {
+                vin: vin,
+                creadoEn: serverTimestamp()
+            });
+
+        });
+
+        $("formulario").reset();
+
+        $("campoOtra").hidden = true;
+        $("otraAseguradora").required = false;
+
+        mensaje(
+            "Vehículo registrado correctamente en Firebase. Placas: "
+            + placas,
+            "exito"
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        if (error.message === "VIN_DUPLICADO") {
+
+            mensaje(
+                "Este número de serie ya está registrado.",
+                "error"
+            );
+
+        } else if (error.message === "PLACAS_DUPLICADAS") {
+
+            mensaje(
+                "Estas placas ya están registradas.",
+                "error"
+            );
+
+        } else if (error.code === "permission-denied") {
+
+            mensaje(
+                "Firebase rechazó el acceso. Revisa las reglas de seguridad.",
+                "error"
+            );
+
+        } else {
+
+            mensaje(
+                "No se pudo guardar el vehículo. Verifica tu conexión.",
+                "error"
+            );
+
+        }
+
+    } finally {
+
+        $("guardar").disabled = false;
+
+        $("guardar").innerHTML =
+            '<i class="fa-solid fa-floppy-disk"></i> Guardar vehículo';
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
