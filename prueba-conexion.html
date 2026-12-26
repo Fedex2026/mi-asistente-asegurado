@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verificar conexión</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef1f5;
+  padding: 20px;
+}
+.panel {
+  max-width: 500px;
+  margin: 40px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+}
+h2 { color: #092344; }
+button {
+  background: #0755cf;
+  color: white;
+  border: 0;
+  padding: 16px;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 16px;
+  cursor: pointer;
+}
+#resultado {
+  padding: 15px;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<div class="panel">
+  <h2>MI ASISTENTE ASEGURADO</h2>
+  <p>Verificación de Firebase y Cloudinary</p>
+
+  <button id="verificar" disabled>
+    Verificar conexión
+  </button>
+
+  <div id="resultado">Comprobando sesión...</div>
+  <a href="index.html">Volver al inicio</a>
+</div>
+
+<script type="module">
+import { auth } from "./firebase-config.js";
+
+import {
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const boton = document.getElementById("verificar");
+const resultado = document.getElementById("resultado");
+
+onAuthStateChanged(auth, usuario => {
+  if (!usuario) {
+    location.replace("login.html");
+    return;
+  }
+
+  boton.disabled = false;
+  resultado.textContent = "Sesión iniciada. Listo para verificar.";
+});
+
+boton.onclick = async () => {
+  boton.disabled = true;
+  resultado.textContent = "Verificando conexión...";
+
+  try {
+    const usuario = auth.currentUser;
+
+    if (!usuario) {
+      throw new Error("Inicia sesión nuevamente");
+    }
+
+    const token = await usuario.getIdToken(true);
+
+    const respuesta = await fetch("/api/verificar-conexion", {
+      headers: {
+        Authorization: "Bearer " + token
+      },
+      cache: "no-store"
+    });
+
+    const datos = await respuesta.json();
+
+    if (!respuesta.ok) {
+      throw new Error(datos.error || "Error de conexión");
+    }
+
+    resultado.style.color = "green";
+    resultado.textContent =
+      "✓ Firebase conectado\n" +
+      "✓ Cloudinary conectado\n" +
+      "✓ Administrador autorizado\n\n" +
+      "CONEXIÓN EXITOSA";
+
+  } catch (error) {
+    resultado.style.color = "red";
+    resultado.textContent = "ERROR: " + error.message;
+  } finally {
+    boton.disabled = false;
+  }
+};
+</script>
+
+</body>
+</html>
