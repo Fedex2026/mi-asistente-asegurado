@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 <style>
+
 * {
     box-sizing: border-box;
 }
@@ -38,7 +39,7 @@ body {
 }
 
 header {
-    background: linear-gradient(135deg, #03142e, #092c59);
+    background: linear-gradient(135deg,#03142e,#092c59);
     color: white;
     padding: 20px 15px;
     display: flex;
@@ -81,13 +82,44 @@ main {
     padding: 12px;
 }
 
-button, input, select {
+button,input,select {
     font-family: inherit;
     font-size: 14px;
 }
 
 button {
     cursor: pointer;
+}
+
+.accesos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.acceso {
+    padding: 15px 5px;
+    border-radius: 10px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+}
+
+.acceso i {
+    display: block;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.registrar {
+    background: var(--verde);
+}
+
+.administrar {
+    background: var(--marino);
 }
 
 .modos {
@@ -207,7 +239,7 @@ h2 {
 
 .datos {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4,1fr);
     margin: 12px 0;
 }
 
@@ -245,7 +277,7 @@ h2 {
 
 .indicadores {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4,1fr);
     gap: 5px;
     margin: 10px 0;
 }
@@ -426,7 +458,7 @@ h3 {
 
 .documentos {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4,1fr);
     gap: 7px;
 }
 
@@ -464,6 +496,7 @@ h3 {
     padding: 12px 0;
     border-bottom: 1px solid var(--borde);
     font-size: 13px;
+    overflow-wrap: anywhere;
 }
 
 .btn-azul {
@@ -523,7 +556,33 @@ dialog h3 {
     margin-top: 10px;
 }
 
-@media (min-width: 500px) {
+.bienvenida {
+    text-align: center;
+    padding: 35px 15px;
+    color: #64748b;
+}
+
+.bienvenida i {
+    font-size: 45px;
+    color: var(--azul);
+    margin-bottom: 15px;
+}
+
+.bienvenida strong {
+    display: block;
+    color: var(--marino);
+    font-size: 18px;
+}
+
+#estadoConexion {
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #475569;
+}
+
+@media(min-width:500px) {
+
     .vehiculo {
         grid-template-columns: 125px 1fr;
     }
@@ -539,15 +598,22 @@ dialog h3 {
     .pestanas button {
         font-size: 13px;
     }
+
 }
+
 </style>
 </head>
 
 <body>
 
-<div class="app">
+<div id="estadoConexion">
+    Verificando acceso...
+</div>
+
+<div class="app oculto" id="aplicacion">
 
 <header>
+
     <div class="logo">
         <i class="fa-solid fa-shield-halved"></i>
     </div>
@@ -556,79 +622,161 @@ dialog h3 {
         MI ASISTENTE<br>ASEGURADO
     </div>
 
-    <button class="icono-header" onclick="verAlertas()" aria-label="Notificaciones">
+    <button class="icono-header"
+            onclick="verAlertas()"
+            aria-label="Notificaciones">
+
         <i class="fa-regular fa-bell"></i>
-        <span class="notificacion">2</span>
+
+        <span class="notificacion oculto"
+              id="contadorAlertas">0</span>
+
     </button>
 
-    <button class="icono-header" onclick="verMenu()" aria-label="Menú">
+    <button class="icono-header"
+            onclick="verMenu()"
+            aria-label="Menú">
+
         <i class="fa-solid fa-bars"></i>
+
     </button>
+
 </header>
 
 <main>
 
-<div class="modos">
-    <button id="modoPlacas" class="activo" onclick="cambiarModo('placas')">
-        <i class="fa-solid fa-car"></i> Placas
-    </button>
+<div class="accesos">
 
-    <button id="modoMarca" onclick="cambiarModo('marca')">
-        <i class="fa-solid fa-tag"></i> Marca / Modelo
-    </button>
+    <a class="acceso registrar"
+       href="./vehiculos.html">
+
+        <i class="fa-solid fa-circle-plus"></i>
+        Registrar vehículo
+
+    </a>
+
+    <a class="acceso administrar"
+       href="./admin.html">
+
+        <i class="fa-solid fa-gear"></i>
+        Panel administrativo
+
+    </a>
+
 </div>
 
-<form class="buscador" onsubmit="buscarVehiculo(event)">
+<div class="modos">
+
+    <button id="modoPlacas"
+            class="activo"
+            onclick="cambiarModo('placas')">
+
+        <i class="fa-solid fa-car"></i>
+        Placas
+
+    </button>
+
+    <button id="modoMarca"
+            onclick="cambiarModo('marca')">
+
+        <i class="fa-solid fa-tag"></i>
+        Marca / Modelo
+
+    </button>
+
+</div>
+
+<form class="buscador"
+      onsubmit="buscarVehiculo(event)">
+
     <i class="fa-solid fa-magnifying-glass"></i>
-    <input id="buscar" placeholder="Escribe las placas" autocomplete="off" value="XXX-123">
+
+    <input id="buscar"
+           placeholder="Escribe las placas"
+           autocomplete="off">
+
     <button type="submit" aria-label="Buscar">
         <i class="fa-solid fa-magnifying-glass"></i>
     </button>
+
 </form>
 
 <div id="resultados" class="oculto"></div>
 
-<div id="expediente">
+<div id="bienvenida" class="bienvenida">
+
+    <i class="fa-solid fa-car-side"></i>
+
+    <strong>Portafolio vehicular</strong>
+
+    <p id="textoBienvenida">
+        Cargando vehículos registrados...
+    </p>
+
+</div>
+
+<div id="expediente" class="oculto">
 
 <section class="vehiculo">
+
     <div class="foto-auto" id="fotoAuto">
         <i class="fa-solid fa-car-side"></i>
     </div>
 
     <div>
-        <h2 id="nombreAuto">Chevrolet Aveo</h2>
-        <div class="subtitulo" id="datosAuto">Año: 2019 | Color: Blanco</div>
-        <div class="placa" id="placaAuto">XXX-123</div>
+
+        <h2 id="nombreAuto"></h2>
+
+        <div class="subtitulo"
+             id="datosAuto"></div>
+
+        <div class="placa"
+             id="placaAuto"></div>
+
         <br>
-        <span class="estado" id="estadoAuto"></span>
-        <div class="motivo" id="motivoAuto"></div>
+
+        <span class="estado"
+              id="estadoAuto"></span>
+
+        <div class="motivo"
+             id="motivoAuto"></div>
+
     </div>
+
 </section>
 
 <div class="datos">
 
     <div class="dato">
+
         <i class="fa-solid fa-shield-halved"></i>
         <small>Aseguradora</small>
         <strong id="aseguradora" class="gnp"></strong>
+
     </div>
 
     <div class="dato">
+
         <i class="fa-regular fa-file-lines"></i>
         <small>Póliza</small>
         <strong id="poliza"></strong>
+
     </div>
 
     <div class="dato">
+
         <i class="fa-regular fa-calendar-days"></i>
         <small>Vigencia</small>
         <strong id="vigencia"></strong>
+
     </div>
 
     <div class="dato">
+
         <i class="fa-regular fa-user"></i>
         <small>Asegurado</small>
         <strong id="asegurado"></strong>
+
     </div>
 
 </div>
@@ -636,297 +784,655 @@ dialog h3 {
 <div class="indicadores">
 
     <div class="indicador rojo">
+
         <i class="fa-solid fa-car-burst"></i>
         <small>Siniestros del año</small>
         <strong id="totalSiniestros"></strong>
+
     </div>
 
     <div class="indicador">
+
         <i class="fa-solid fa-coins"></i>
         <small>Daños estimados</small>
         <strong id="danos"></strong>
+
     </div>
 
     <div class="indicador rojo">
+
         <i class="fa-solid fa-wallet"></i>
         <small>Pendiente de cobro</small>
         <strong id="pendienteCobro"></strong>
+
     </div>
 
     <div class="indicador">
+
         <i class="fa-regular fa-calendar"></i>
         <small>Último siniestro</small>
         <strong id="ultimoSiniestro"></strong>
+
     </div>
 
 </div>
 
-<div class="sin-siniestros" id="bloqueSinSiniestros">
+<div class="sin-siniestros"
+     id="bloqueSinSiniestros">
+
     <i class="fa-solid fa-shield-halved"></i>
+
     <div>
-        <strong id="tituloSinSiniestros">Sin nuevos siniestros</strong>
+
+        <strong id="tituloSinSiniestros">
+            Sin nuevos siniestros
+        </strong>
+
         <small id="textoSinSiniestros"></small>
+
     </div>
+
 </div>
 
 <div class="recordatorio">
+
     <i class="fa-regular fa-calendar-days"></i>
+
     <div>
+
         Próximo recordatorio:<br>
+
         <strong id="proximoRecordatorio"></strong>
+
     </div>
-    <input type="checkbox" class="switch" id="activarRecordatorio" checked aria-label="Activar recordatorio" onchange="guardarRecordatorio()">
+
+    <input type="checkbox"
+           class="switch"
+           id="activarRecordatorio"
+           aria-label="Activar recordatorio"
+           onchange="guardarRecordatorio()">
+
 </div>
 
 <nav class="pestanas">
-    <button class="activo" data-tab="historial" onclick="abrirPestana('historial')">
-        <i class="fa-solid fa-car"></i> Historial
+
+    <button class="activo"
+            data-tab="historial"
+            onclick="abrirPestana('historial')">
+
+        <i class="fa-solid fa-car"></i>
+        Historial
+
     </button>
 
-    <button data-tab="documentos" onclick="abrirPestana('documentos')">
-        <i class="fa-regular fa-folder"></i> Documentos
+    <button data-tab="documentos"
+            onclick="abrirPestana('documentos')">
+
+        <i class="fa-regular fa-folder"></i>
+        Documentos
+
     </button>
 
-    <button data-tab="detalles" onclick="abrirPestana('detalles')">
-        <i class="fa-solid fa-circle-info"></i> Detalles
+    <button data-tab="detalles"
+            onclick="abrirPestana('detalles')">
+
+        <i class="fa-solid fa-circle-info"></i>
+        Detalles
+
     </button>
 
-    <button data-tab="cobros" onclick="abrirPestana('cobros')">
-        <i class="fa-solid fa-wallet"></i> Cobros
+    <button data-tab="cobros"
+            onclick="abrirPestana('cobros')">
+
+        <i class="fa-solid fa-wallet"></i>
+        Cobros
+
     </button>
+
 </nav>
 
 <section id="historial">
+
     <h3>
         <i class="fa-solid fa-clipboard-list"></i>
         Historial de Siniestros
     </h3>
 
     <div id="listaSiniestros"></div>
+
 </section>
 
 <section id="detalles" class="oculto">
+
     <h3>Datos completos del vehículo</h3>
+
     <div id="listaDetalles"></div>
+
 </section>
 
 <section id="cobros" class="oculto">
+
     <h3>Control de cobros</h3>
+
     <div id="listaCobros"></div>
+
 </section>
 
 <section id="documentos">
 
     <div class="encabezado-seccion">
+
         <h3>
             <i class="fa-regular fa-folder-open"></i>
             Documentos del vehículo
         </h3>
 
-        <button class="btn-verde" onclick="subirDocumento()">
+        <button class="btn-verde"
+                onclick="subirDocumento()">
+
             <i class="fa-solid fa-cloud-arrow-up"></i>
             Subir documento
+
         </button>
+
     </div>
 
-    <div class="documentos" id="listaDocumentos"></div>
-
-    <input type="file" id="archivo" accept="image/*,application/pdf" multiple hidden onchange="seleccionarArchivos(event)">
+    <div class="documentos"
+         id="listaDocumentos"></div>
 
 </section>
 
 </div>
 
 <div class="aviso-demo">
-    MI ASISTENTE ASEGURADO · Versión de demostración<br>
-    Datos ficticios. Sin conexión a Firebase ni Cloudinary.
+
+    MI ASISTENTE ASEGURADO<br>
+
+    Administración vehicular empresarial<br>
+
+    <span id="estadoBase">
+        Conectando con Firebase...
+    </span>
+
 </div>
 
 </main>
+
 </div>
 
 <dialog id="ventana">
+
     <h3 id="tituloVentana"></h3>
+
     <div id="contenidoVentana"></div>
-    <button class="btn-azul" onclick="document.getElementById('ventana').close()">
+
+    <button class="btn-azul"
+            onclick="document.getElementById('ventana').close()">
+
         Cerrar
+
     </button>
+
 </dialog>
 
-<script>
+<script type="module">
 
-const vehiculos = [
-    {
-        id: "VEH-001",
-        marca: "Chevrolet",
-        modelo: "Aveo",
-        ano: 2019,
-        color: "Blanco",
-        placas: "XXX-123",
-        economico: "ECO-001",
-        serie: "VIN-DEMO-001",
-        aseguradora: "GNP",
-        poliza: "780045321",
-        vigencia: "31/12/2027",
-        asegurado: "Juan Pérez López",
-        propietario: "Empresa de demostración",
-        estado: "En Taller",
-        motivo: "Pendiente de pago de daños por la aseguradora",
-        danos: 48500,
-        pendiente: 48500,
-        foto: "",
-        recordatorio: true
-    },
-    {
-        id: "VEH-002",
-        marca: "Dodge",
-        modelo: "Neon",
-        ano: 2018,
-        color: "Gris",
-        placas: "XDS-456",
-        economico: "ECO-002",
-        serie: "VIN-DEMO-002",
-        aseguradora: "CHUBB",
-        poliza: "C-4567890",
-        vigencia: "15/08/2027",
-        asegurado: "Carlos Hernández",
-        propietario: "Empresa de demostración",
-        estado: "En operación",
-        motivo: "",
-        danos: 22000,
-        pendiente: 0,
-        foto: "",
-        recordatorio: true
-    },
-    {
-        id: "VEH-003",
-        marca: "Nissan",
-        modelo: "Versa",
-        ano: 2022,
-        color: "Plata",
-        placas: "ABC-789",
-        economico: "ECO-003",
-        serie: "VIN-DEMO-003",
-        aseguradora: "AXA",
-        poliza: "AX-004567",
-        vigencia: "10/05/2027",
-        asegurado: "María Torres",
-        propietario: "Empresa de demostración",
-        estado: "En operación",
-        motivo: "",
-        danos: 12000,
-        pendiente: 0,
-        foto: "",
-        recordatorio: true
-    }
-];
+import { auth, db } from "./firebase-config.js";
 
-const siniestros = [
-    {
-        folio: "SIN-000245",
-        fecha: "2026-08-15",
-        vehiculos: ["VEH-001", "VEH-002"],
-        estado: "Pendiente de cobro",
-        lugar: "Naucalpan",
-        descripcion: "Colisión lateral",
-        monto: 48500
-    },
-    {
-        folio: "SIN-000198",
-        fecha: "2026-03-10",
-        vehiculos: ["VEH-001", "VEH-003"],
-        estado: "Cerrado",
-        lugar: "Atizapán",
-        descripcion: "Colisión por alcance",
-        monto: 12000
-    }
-];
+import {
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
-let actual = vehiculos[0];
-let modo = "placas";
-let archivosTemporales = [];
+import {
+    collection,
+    onSnapshot,
+    doc,
+    updateDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const SUPERADMIN = "HupXIR0PJ8Zdl8CtiCQpQfjNyg72";
 
 const $ = id => document.getElementById(id);
 
+let vehiculos = [];
+let siniestros = [];
+
+let actual = null;
+let modo = "placas";
+
+let detenerVehiculos = null;
+let detenerSiniestros = null;
+
+let vehiculosCargados = false;
+let historialCargado = false;
+
+function escapar(valor) {
+
+    return String(valor ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#39;");
+
+}
+
 function moneda(valor) {
+
     return new Intl.NumberFormat("es-MX", {
+
         style: "currency",
         currency: "MXN",
         maximumFractionDigits: 0
-    }).format(valor);
+
+    }).format(Number(valor) || 0);
+
+}
+
+function fechaISO(fecha) {
+
+    if (!fecha) return "";
+
+    if (typeof fecha.toDate === "function") {
+
+        const d = fecha.toDate();
+
+        return d.getFullYear() + "-" +
+            String(d.getMonth()+1).padStart(2,"0") + "-" +
+            String(d.getDate()).padStart(2,"0");
+
+    }
+
+    if (/^\d{4}-\d{2}-\d{2}/.test(String(fecha))) {
+        return String(fecha).substring(0,10);
+    }
+
+    return "";
+
 }
 
 function fechaMX(fecha) {
-    if (!fecha) return "Sin registro";
 
-    return new Date(fecha + "T12:00:00")
-        .toLocaleDateString("es-MX", {
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric"
-        });
+    const iso = fechaISO(fecha);
+
+    if (!iso) return "Sin registro";
+
+    const d = new Date(iso + "T12:00:00");
+
+    if (isNaN(d.getTime())) return "Sin registro";
+
+    return d.toLocaleDateString("es-MX", {
+
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+
+    });
+
 }
 
 function normalizar(texto) {
-    return texto.toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+    return String(texto ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"")
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g,"");
+
+}
+
+function detenerEscuchas() {
+
+    if (detenerVehiculos) detenerVehiculos();
+    if (detenerSiniestros) detenerSiniestros();
+
+    detenerVehiculos = null;
+    detenerSiniestros = null;
+
+}
+
+onAuthStateChanged(auth, usuario => {
+
+    detenerEscuchas();
+
+    vehiculos = [];
+    siniestros = [];
+    actual = null;
+
+    vehiculosCargados = false;
+    historialCargado = false;
+
+    $("aplicacion").classList.add("oculto");
+    $("expediente").classList.add("oculto");
+    $("resultados").classList.add("oculto");
+
+    $("estadoConexion").classList.remove("oculto");
+
+    if (!usuario) {
+
+        window.location.replace("./login.html");
+        return;
+
+    }
+
+    if (usuario.uid !== SUPERADMIN) {
+
+        $("estadoConexion").textContent =
+            "No tienes permisos para acceder.";
+
+        return;
+
+    }
+
+    $("estadoConexion").classList.add("oculto");
+
+    $("aplicacion").classList.remove("oculto");
+    $("bienvenida").classList.remove("oculto");
+
+    $("textoBienvenida").textContent =
+        "Cargando vehículos registrados...";
+
+    cargarFirebase();
+
+});
+
+function cargarFirebase() {
+
+    detenerVehiculos = onSnapshot(
+
+        collection(db,"vehiculos"),
+
+        datos => {
+
+            const anterior = actual?.id;
+
+            vehiculos = datos.docs.map(documento => {
+
+                const v = documento.data();
+
+                return {
+
+                    id: documento.id,
+
+                    empresa: v.empresa || "",
+                    marca: v.marca || "",
+                    modelo: v.modelo || "",
+                    ano: v.anio ?? v.ano ?? "",
+                    color: v.color || "",
+                    placas: v.placas || "",
+
+                    economico:
+                        v.numeroEconomico || v.economico || "",
+
+                    serie: v.vin || v.serie || documento.id,
+
+                    propietario: v.propietario || "",
+                    asegurado: v.asegurado || "",
+                    aseguradora: v.aseguradora || "",
+                    poliza: v.poliza || "",
+                    inciso: v.inciso || "",
+
+                    vigencia:
+                        v.finVigencia || v.vigencia || "",
+
+                    inicioVigencia: v.inicioVigencia || "",
+
+                    estado: v.estado || "En operación",
+
+                    motivo:
+                        v.motivoEstado || v.motivo || "",
+
+                    danos:
+                        Number(v.danosEstimados ?? v.danos) || 0,
+
+                    pendiente:
+                        Number(v.pendienteCobro ?? v.pendiente) || 0,
+
+                    ultimoSiniestro:
+                        fechaISO(v.ultimoSiniestro),
+
+                    recordatorio: v.recordatorio !== false,
+
+                    kilometraje: v.kilometraje ?? "",
+                    tipo: v.tipo || "",
+                    observaciones: v.observaciones || ""
+
+                };
+
+            });
+
+            vehiculosCargados = true;
+
+            $("estadoBase").textContent =
+                "Firebase conectado · " +
+                vehiculos.length +
+                " vehículos registrados";
+
+            $("textoBienvenida").textContent =
+                vehiculos.length
+                ? "Busca por placas, marca o modelo. Vehículos registrados: "
+                    + vehiculos.length
+                : "Todavía no hay vehículos. Presiona Registrar vehículo para agregar el primero.";
+
+            if (anterior) {
+
+                const actualizado =
+                    vehiculos.find(v => v.id === anterior);
+
+                if (actualizado) {
+
+                    mostrarVehiculo(actualizado);
+
+                } else {
+
+                    actual = null;
+
+                    $("expediente").classList.add("oculto");
+
+                    $("bienvenida").classList.remove("oculto");
+
+                }
+
+            }
+
+            actualizarAlertas();
+
+        },
+
+        error => {
+
+            console.error(error);
+
+            vehiculosCargados = false;
+            vehiculos = [];
+            actual = null;
+
+            $("expediente").classList.add("oculto");
+            $("resultados").classList.add("oculto");
+            $("bienvenida").classList.remove("oculto");
+
+            $("textoBienvenida").textContent =
+                "No se pudieron consultar los vehículos.";
+
+            $("estadoBase").textContent =
+                "Error de conexión o permisos de Firebase.";
+
+            actualizarAlertas();
+
+        }
+
+    );
+
+    detenerSiniestros = onSnapshot(
+
+        collection(db,"siniestros"),
+
+        datos => {
+
+            siniestros = datos.docs.map(documento => {
+
+                const s = documento.data();
+
+                return {
+
+                    id: documento.id,
+
+                    folio: s.folio || documento.id,
+
+                    fecha: fechaISO(s.fecha),
+
+                    vehiculos: Array.isArray(s.vehiculos)
+                        ? s.vehiculos
+                        : [],
+
+                    estado: s.estado || "Pendiente",
+
+                    lugar: s.lugar || "",
+
+                    descripcion: s.descripcion || "",
+
+                    monto: Number(s.monto) || 0
+
+                };
+
+            }).filter(s => s.fecha);
+
+            historialCargado = true;
+
+            if (actual) mostrarVehiculo(actual);
+
+        },
+
+        error => {
+
+            console.error(error);
+
+            historialCargado = false;
+            siniestros = [];
+
+            if (actual) mostrarVehiculo(actual);
+
+        }
+
+    );
+
 }
 
 function cambiarModo(nuevoModo) {
+
     modo = nuevoModo;
 
-    $("modoPlacas").classList.toggle("activo", modo === "placas");
-    $("modoMarca").classList.toggle("activo", modo === "marca");
+    $("modoPlacas").classList.toggle(
+        "activo",modo === "placas"
+    );
+
+    $("modoMarca").classList.toggle(
+        "activo",modo === "marca"
+    );
 
     $("buscar").value = "";
-    $("buscar").placeholder = modo === "placas"
+
+    $("buscar").placeholder =
+        modo === "placas"
         ? "Escribe las placas"
         : "Ejemplo: Chevrolet Aveo";
 
     $("buscar").focus();
+
 }
 
 function buscarVehiculo(evento) {
+
     evento.preventDefault();
+
+    if (!vehiculosCargados) {
+
+        abrirVentana(
+            "Base de datos",
+            "<p>La base de datos todavía no está disponible.</p>"
+        );
+
+        return;
+
+    }
 
     const consulta = normalizar($("buscar").value);
 
-    if (!consulta) return;
-
     const encontrados = vehiculos.filter(v => {
+
+        if (!consulta) return true;
+
         if (modo === "placas") {
-            return normalizar(v.placas).includes(consulta);
+
+            return normalizar(v.placas)
+                .includes(consulta);
+
         }
 
-        return normalizar(v.marca + v.modelo).includes(consulta);
+        return normalizar(v.marca + v.modelo)
+            .includes(consulta);
+
     });
 
+    mostrarResultados(encontrados);
+
+}
+
+function mostrarResultados(encontrados) {
+
+    actual = null;
+
     $("resultados").innerHTML = "";
+
     $("resultados").classList.remove("oculto");
+
     $("expediente").classList.add("oculto");
 
+    $("bienvenida").classList.add("oculto");
+
     if (encontrados.length === 1) {
+
         mostrarVehiculo(encontrados[0]);
         return;
+
     }
 
     if (!encontrados.length) {
-        $("resultados").textContent = "No se encontraron vehículos.";
+
+        $("resultados").textContent =
+            "No se encontraron vehículos.";
+
         return;
+
     }
 
     encontrados.forEach(v => {
+
         const fila = document.createElement("div");
+
         fila.className = "resultado";
-        fila.textContent = v.marca + " " + v.modelo + " | " + v.placas;
+
+        fila.textContent =
+            v.marca + " " +
+            v.modelo + " | " +
+            v.placas;
+
         fila.onclick = () => mostrarVehiculo(v);
+
         $("resultados").appendChild(fila);
+
     });
+
 }
 
 function obtenerHistorial(id) {
+
     return siniestros
         .filter(s => s.vehiculos.includes(id))
-        .sort((a, b) => b.fecha.localeCompare(a.fecha));
+        .sort((a,b) => b.fecha.localeCompare(a.fecha));
+
 }
 
 function mostrarVehiculo(v) {
@@ -934,88 +1440,173 @@ function mostrarVehiculo(v) {
     actual = v;
 
     $("resultados").classList.add("oculto");
+
+    $("bienvenida").classList.add("oculto");
+
     $("expediente").classList.remove("oculto");
 
-    $("nombreAuto").textContent = v.marca + " " + v.modelo;
-    $("datosAuto").textContent = "Año: " + v.ano + " | Color: " + v.color;
+    $("nombreAuto").textContent =
+        v.marca + " " + v.modelo;
+
+    $("datosAuto").textContent =
+        "Año: " + v.ano + " | Color: " + v.color;
+
     $("placaAuto").textContent = v.placas;
+
     $("estadoAuto").textContent = v.estado;
+
     $("motivoAuto").textContent = v.motivo;
-    $("aseguradora").textContent = v.aseguradora;
-    $("poliza").textContent = v.poliza;
-    $("vigencia").textContent = v.vigencia;
-    $("asegurado").textContent = v.asegurado;
+
+    $("aseguradora").textContent =
+        v.aseguradora || "Sin registro";
+
+    $("poliza").textContent =
+        v.poliza || "Sin registro";
+
+    $("vigencia").textContent =
+        fechaMX(v.vigencia);
+
+    $("asegurado").textContent =
+        v.asegurado || "Sin registro";
+
+    const estado = normalizar(v.estado);
 
     $("estadoAuto").style.background =
-        v.estado === "En Taller" ? "#f2a000" : "#087b38";
+        estado === "ENTALLER"
+        ? "#f2a000"
+        : estado === "ENOPERACION"
+        ? "#087b38"
+        : "#d71930";
 
     $("aseguradora").style.color =
-        v.aseguradora === "GNP" ? "#e87800" : "#0649cf";
+        v.aseguradora === "GNP"
+        ? "#e87800"
+        : "#0649cf";
 
     const historial = obtenerHistorial(v.id);
+
     const anoActual = new Date().getFullYear();
 
     const totalAnual = historial.filter(s =>
-        Number(s.fecha.substring(0, 4)) === anoActual
+        Number(s.fecha.substring(0,4)) === anoActual
     ).length;
 
-    $("totalSiniestros").textContent = totalAnual;
+    $("totalSiniestros").textContent =
+        historialCargado ? totalAnual : "—";
+
     $("danos").textContent = moneda(v.danos);
-    $("pendienteCobro").textContent = moneda(v.pendiente);
 
-    $("ultimoSiniestro").textContent = historial.length
+    $("pendienteCobro").textContent =
+        moneda(v.pendiente);
+
+    $("ultimoSiniestro").textContent =
+        historial.length
         ? fechaMX(historial[0].fecha)
-        : "Sin registro";
+        : historialCargado
+        ? fechaMX(v.ultimoSiniestro)
+        : "Sin verificar";
 
-    $("activarRecordatorio").checked = v.recordatorio;
+    $("activarRecordatorio").checked =
+        v.recordatorio;
 
     actualizarRecordatorio(historial);
+
     mostrarHistorial(historial);
+
     mostrarDocumentos();
+
     mostrarDetalles();
+
     mostrarCobros();
+
     abrirPestana("historial");
+
 }
 
-function sumarMeses(fecha, meses) {
+function sumarMeses(fecha,meses) {
+
     const resultado = new Date(fecha);
+
     const dia = resultado.getDate();
 
     resultado.setDate(1);
-    resultado.setMonth(resultado.getMonth() + meses);
+
+    resultado.setMonth(
+        resultado.getMonth() + meses
+    );
 
     const ultimoDia = new Date(
+
         resultado.getFullYear(),
-        resultado.getMonth() + 1,
+
+        resultado.getMonth()+1,
+
         0
+
     ).getDate();
 
-    resultado.setDate(Math.min(dia, ultimoDia));
+    resultado.setDate(
+        Math.min(dia,ultimoDia)
+    );
 
     return resultado;
+
 }
 
 function actualizarRecordatorio(historial) {
 
-    if (!historial.length) {
-        $("tituloSinSiniestros").textContent = "Sin siniestros registrados";
-        $("textoSinSiniestros").textContent = "No existe historial previo.";
-        $("proximoRecordatorio").textContent = "Sin programar";
+    if (!historialCargado) {
+
+        $("tituloSinSiniestros").textContent =
+            "Historial sin verificar";
+
+        $("textoSinSiniestros").textContent =
+            "No se pudo consultar el historial.";
+
+        $("proximoRecordatorio").textContent =
+            "Sin verificar";
+
         return;
+
     }
 
-    const ultimaFecha = new Date(historial[0].fecha + "T12:00:00");
+    const fecha =
+        historial[0]?.fecha || actual?.ultimoSiniestro;
+
+    if (!fecha) {
+
+        $("tituloSinSiniestros").textContent =
+            "Sin siniestros registrados";
+
+        $("textoSinSiniestros").textContent =
+            "No existe historial previo registrado.";
+
+        $("proximoRecordatorio").textContent =
+            "Sin programar";
+
+        return;
+
+    }
+
+    const ultimaFecha =
+        new Date(fecha + "T12:00:00");
+
     const hoy = new Date();
 
-    let meses = (hoy.getFullYear() - ultimaFecha.getFullYear()) * 12
+    let meses =
+        (hoy.getFullYear() - ultimaFecha.getFullYear()) * 12
         + hoy.getMonth() - ultimaFecha.getMonth();
 
-    if (sumarMeses(ultimaFecha, meses) > hoy) meses--;
+    if (sumarMeses(ultimaFecha,meses) > hoy) {
+        meses--;
+    }
 
-    meses = Math.max(0, meses);
+    meses = Math.max(0,meses);
 
     $("tituloSinSiniestros").textContent =
-        meses >= 2 ? "Sin nuevos siniestros" : "Seguimiento activo";
+        meses >= 2
+        ? "Sin nuevos siniestros"
+        : "Seguimiento activo";
 
     $("textoSinSiniestros").textContent =
         "Esta unidad acumula " + meses +
@@ -1023,120 +1614,302 @@ function actualizarRecordatorio(historial) {
 
     const siguiente = sumarMeses(
         ultimaFecha,
-        Math.max(2, meses + 1)
+        Math.max(2,meses+1)
     );
 
-    $("proximoRecordatorio").textContent = actual.recordatorio
+    $("proximoRecordatorio").textContent =
+        actual.recordatorio
         ? siguiente.toLocaleDateString("es-MX")
         : "Desactivado";
+
 }
 
-function guardarRecordatorio() {
-    actual.recordatorio = $("activarRecordatorio").checked;
-    actualizarRecordatorio(obtenerHistorial(actual.id));
+async function guardarRecordatorio() {
+
+    if (!actual) return;
+
+    const id = actual.id;
+
+    const activo =
+        $("activarRecordatorio").checked;
+
+    $("activarRecordatorio").disabled = true;
+
+    try {
+
+        await updateDoc(
+
+            doc(db,"vehiculos",id),
+
+            {
+
+                recordatorio: activo,
+
+                actualizadoEn: serverTimestamp()
+
+            }
+
+        );
+
+    } catch(error) {
+
+        console.error(error);
+
+        if (actual?.id === id) {
+
+            $("activarRecordatorio").checked =
+                actual.recordatorio;
+
+        }
+
+        alert("No fue posible guardar el recordatorio.");
+
+    } finally {
+
+        $("activarRecordatorio").disabled = false;
+
+    }
+
 }
 
 function mostrarHistorial(historial) {
 
     $("listaSiniestros").innerHTML = "";
 
-    if (!historial.length) {
-        $("listaSiniestros").textContent = "Sin siniestros registrados.";
+    if (!historialCargado) {
+
+        $("listaSiniestros").textContent =
+            "Historial no disponible.";
+
         return;
+
+    }
+
+    if (!historial.length) {
+
+        $("listaSiniestros").textContent =
+            "Sin siniestros registrados.";
+
+        return;
+
     }
 
     historial.forEach(s => {
 
         const contrario = vehiculos.find(v =>
-            s.vehiculos.includes(v.id) && v.id !== actual.id
-        );
+
+            s.vehiculos.includes(v.id)
+            && v.id !== actual.id
+
+        ) || {
+
+            marca: "Vehículo",
+            modelo: "no disponible",
+            placas: "Sin registro",
+            aseguradora: "Sin registro"
+
+        };
 
         const fila = document.createElement("div");
+
         fila.className = "siniestro";
 
         fila.innerHTML = `
+
             <i class="fa-solid fa-car-burst"></i>
+
             <div class="siniestro-info">
-                <strong>${s.folio}</strong>
+
+                <strong>${escapar(s.folio)}</strong>
+
                 <small>${fechaMX(s.fecha)}</small>
-                <small>Contra: ${contrario.marca} ${contrario.modelo}</small>
-                <small>Placas: ${contrario.placas}</small>
+
+                <small>
+                    Contra: ${escapar(contrario.marca)}
+                    ${escapar(contrario.modelo)}
+                </small>
+
+                <small>
+                    Placas: ${escapar(contrario.placas)}
+                </small>
+
             </div>
-            <span class="etiqueta ${s.estado === "Cerrado" ? "cerrado" : "pendiente"}">
-                ${s.estado}
+
+            <span class="etiqueta ${
+                s.estado === "Cerrado"
+                ? "cerrado"
+                : "pendiente"
+            }">
+
+                ${escapar(s.estado)}
+
             </span>
-            <i class="fa-solid fa-chevron-right" style="font-size:12px;color:#334155"></i>
+
+            <i class="fa-solid fa-chevron-right"
+               style="font-size:12px;color:#334155"></i>
+
         `;
 
-        fila.onclick = () => verSiniestro(s, contrario);
+        fila.onclick = () => verSiniestro(s,contrario);
 
         $("listaSiniestros").appendChild(fila);
+
     });
+
 }
 
-function verSiniestro(s, contrario) {
+function verSiniestro(s,contrario) {
 
-    abrirVentana(s.folio, `
+    abrirVentana(s.folio,`
+
         <p><b>Fecha:</b> ${fechaMX(s.fecha)}</p>
-        <p><b>Lugar:</b> ${s.lugar}</p>
-        <p><b>Vehículo contrario:</b> ${contrario.marca} ${contrario.modelo}</p>
-        <p><b>Placas:</b> ${contrario.placas}</p>
-        <p><b>Aseguradora:</b> ${contrario.aseguradora}</p>
-        <p><b>Descripción:</b> ${s.descripcion}</p>
-        <p><b>Monto registrado:</b> ${moneda(s.monto)}</p>
-        <p><b>Estado:</b> ${s.estado}</p>
+
+        <p><b>Lugar:</b> ${escapar(s.lugar)}</p>
+
+        <p><b>Vehículo contrario:</b>
+            ${escapar(contrario.marca)}
+            ${escapar(contrario.modelo)}
+        </p>
+
+        <p><b>Placas:</b>
+            ${escapar(contrario.placas)}
+        </p>
+
+        <p><b>Aseguradora:</b>
+            ${escapar(contrario.aseguradora)}
+        </p>
+
+        <p><b>Descripción:</b>
+            ${escapar(s.descripcion)}
+        </p>
+
+        <p><b>Monto registrado:</b>
+            ${moneda(s.monto)}
+        </p>
+
+        <p><b>Estado:</b>
+            ${escapar(s.estado)}
+        </p>
+
     `);
+
 }
 
 function mostrarDetalles() {
 
     const campos = [
-        ["Número económico", actual.economico],
-        ["Marca", actual.marca],
-        ["Submarca", actual.modelo],
-        ["Año", actual.ano],
-        ["Color", actual.color],
-        ["Placas", actual.placas],
-        ["Número de serie", actual.serie],
-        ["Propietario", actual.propietario],
-        ["Asegurado", actual.asegurado],
-        ["Aseguradora", actual.aseguradora],
-        ["Póliza", actual.poliza],
-        ["Vigencia", actual.vigencia],
-        ["Estado", actual.estado]
+
+        ["Empresa",actual.empresa],
+
+        ["Número económico",actual.economico],
+
+        ["Marca",actual.marca],
+
+        ["Submarca",actual.modelo],
+
+        ["Año",actual.ano],
+
+        ["Color",actual.color],
+
+        ["Placas",actual.placas],
+
+        ["Número de serie",actual.serie],
+
+        ["Tipo de vehículo",actual.tipo],
+
+        ["Kilometraje",actual.kilometraje],
+
+        ["Propietario",actual.propietario],
+
+        ["Asegurado",actual.asegurado],
+
+        ["Aseguradora",actual.aseguradora],
+
+        ["Póliza",actual.poliza],
+
+        ["Inciso",actual.inciso],
+
+        ["Inicio de vigencia",
+            fechaMX(actual.inicioVigencia)],
+
+        ["Fin de vigencia",
+            fechaMX(actual.vigencia)],
+
+        ["Estado",actual.estado],
+
+        ["Motivo",actual.motivo],
+
+        ["Observaciones",actual.observaciones]
+
     ];
 
-    $("listaDetalles").innerHTML = campos.map(c => `
-        <div class="fila-detalle">
-            <span>${c[0]}</span>
-            <strong>${c[1]}</strong>
-        </div>
-    `).join("");
+    $("listaDetalles").innerHTML =
+        campos.map(c => `
+
+            <div class="fila-detalle">
+
+                <span>${escapar(c[0])}</span>
+
+                <strong>
+                    ${escapar(
+                        c[1] === "" || c[1] == null
+                        ? "Sin registro"
+                        : c[1]
+                    )}
+                </strong>
+
+            </div>
+
+        `).join("");
+
 }
 
 function mostrarCobros() {
 
     $("listaCobros").innerHTML = `
+
         <div class="fila-detalle">
+
             <span>Daños estimados</span>
+
             <strong>${moneda(actual.danos)}</strong>
+
         </div>
 
         <div class="fila-detalle">
+
             <span>Pendiente de cobro</span>
-            <strong style="color:#d71930">${moneda(actual.pendiente)}</strong>
+
+            <strong style="color:#d71930">
+
+                ${moneda(actual.pendiente)}
+
+            </strong>
+
         </div>
 
         <div class="fila-detalle">
+
             <span>Aseguradora de la unidad</span>
-            <strong>${actual.aseguradora}</strong>
+
+            <strong>
+                ${escapar(actual.aseguradora)}
+            </strong>
+
         </div>
 
         <div class="fila-detalle">
+
             <span>Estado del vehículo</span>
-            <strong>${actual.estado}</strong>
+
+            <strong>
+                ${escapar(actual.estado)}
+            </strong>
+
         </div>
+
     `;
+
 }
 
 function mostrarDocumentos() {
@@ -1144,222 +1917,452 @@ function mostrarDocumentos() {
     $("listaDocumentos").innerHTML = "";
 
     const tipos = [
-        ["fa-file-pdf", "Póliza"],
-        ["fa-id-card", "Tarjeta de circulación"],
-        ["fa-address-card", "Identificación"],
-        ["fa-camera", "Fotos del siniestro"]
+
+        ["fa-file-pdf","Póliza"],
+
+        ["fa-id-card","Tarjeta de circulación"],
+
+        ["fa-address-card","Identificación"],
+
+        ["fa-camera","Fotos del siniestro"]
+
     ];
 
     tipos.forEach(tipo => {
+
         const tarjeta = document.createElement("div");
+
         tarjeta.className = "documento";
 
         tarjeta.innerHTML = `
+
             <i class="fa-solid ${tipo[0]}"></i>
+
             <span>${tipo[1]}</span>
-            <span style="color:#64748b;margin-top:5px">Sin archivo</span>
+
+            <span style="color:#64748b;margin-top:5px">
+                Pendiente de conexión
+            </span>
+
         `;
 
         tarjeta.onclick = subirDocumento;
+
         $("listaDocumentos").appendChild(tarjeta);
+
     });
-
-    archivosTemporales
-        .filter(a => a.vehiculo === actual.id)
-        .forEach(a => {
-
-            const tarjeta = document.createElement("div");
-            tarjeta.className = "documento";
-
-            const icono = document.createElement("i");
-            icono.className = "fa-solid fa-file";
-
-            const nombre = document.createElement("span");
-            nombre.textContent = a.nombre;
-
-            tarjeta.append(icono, nombre);
-
-            tarjeta.onclick = () => {
-                window.open(a.url, "_blank", "noopener,noreferrer");
-            };
-
-            $("listaDocumentos").appendChild(tarjeta);
-        });
 
     const agregar = document.createElement("div");
 
     agregar.className = "documento agregar";
 
     agregar.innerHTML = `
+
         <i class="fa-solid fa-circle-plus"></i>
+
         <span>Agregar documento</span>
+
     `;
 
     agregar.onclick = subirDocumento;
 
     $("listaDocumentos").appendChild(agregar);
+
 }
 
 function subirDocumento() {
-    $("archivo").click();
-}
-
-function seleccionarArchivos(evento) {
-
-    Array.from(evento.target.files).forEach(archivo => {
-
-        if (!archivo.type.startsWith("image/") &&
-            archivo.type !== "application/pdf") {
-            return;
-        }
-
-        archivosTemporales.push({
-            vehiculo: actual.id,
-            nombre: archivo.name,
-            url: URL.createObjectURL(archivo)
-        });
-    });
-
-    mostrarDocumentos();
-
-    $("archivo").value = "";
 
     abrirVentana(
-        "Documentos seleccionados",
-        "<p>Los archivos están disponibles temporalmente en esta sesión. Todavía no se han guardado en Cloudinary.</p>"
+
+        "Fotografías y documentos",
+
+        `<p>La carga de fotografías y documentos
+        se habilitará al conectar Cloudinary
+        de forma segura.</p>
+
+        <p>Por ahora no se guardarán archivos.</p>`
+
     );
+
 }
 
 function abrirPestana(nombre) {
 
-    ["historial", "documentos", "detalles", "cobros"].forEach(id => {
-        $(id).classList.toggle("oculto", id !== nombre);
-    });
+    ["historial","documentos","detalles","cobros"]
+        .forEach(id => {
+
+            $(id).classList.toggle(
+                "oculto",id !== nombre
+            );
+
+        });
 
     if (nombre === "historial") {
+
         $("documentos").classList.remove("oculto");
+
     }
 
-    document.querySelectorAll("[data-tab]").forEach(boton => {
-        boton.classList.toggle("activo", boton.dataset.tab === nombre);
-    });
+    document.querySelectorAll("[data-tab]")
+        .forEach(boton => {
+
+            boton.classList.toggle(
+                "activo",
+                boton.dataset.tab === nombre
+            );
+
+        });
+
 }
 
-function abrirVentana(titulo, contenido) {
+function abrirVentana(titulo,contenido) {
+
     $("tituloVentana").textContent = titulo;
+
     $("contenidoVentana").innerHTML = contenido;
-    $("ventana").showModal();
+
+    if (!$("ventana").open) {
+
+        $("ventana").showModal();
+
+    }
+
+}
+
+function actualizarAlertas() {
+
+    const cantidad = vehiculos.filter(v =>
+
+        v.pendiente > 0
+
+    ).length;
+
+    $("contadorAlertas").textContent = cantidad;
+
+    $("contadorAlertas").classList.toggle(
+        "oculto",cantidad === 0
+    );
+
 }
 
 function verAlertas() {
 
-    abrirVentana("Notificaciones", `
+    if (!vehiculosCargados) {
+
+        abrirVentana(
+            "Notificaciones",
+            "<p>Información no disponible.</p>"
+        );
+
+        return;
+
+    }
+
+    const pendientes = vehiculos.filter(v =>
+
+        v.pendiente > 0
+
+    );
+
+    if (!pendientes.length) {
+
+        abrirVentana(
+
+            "Notificaciones",
+
+            "<p>No hay cobros pendientes registrados.</p>"
+
+        );
+
+        return;
+
+    }
+
+    const contenido = pendientes.map(v => `
+
         <div class="alerta">
-            <b>XXX-123 · Chevrolet Aveo</b><br>
-            Pendiente de cobro: $48,500 MXN.
+
+            <b>
+                ${escapar(v.placas)} ·
+                ${escapar(v.marca)}
+                ${escapar(v.modelo)}
+            </b>
+
+            <br>
+
+            Pendiente de cobro:
+            ${moneda(v.pendiente)} MXN.
+
         </div>
 
-        <p>
-            <i class="fa-solid fa-calendar-check"></i>
-            Seguimiento mensual de unidades sin nuevos siniestros.
-        </p>
+    `).join("");
 
-        <small>Alertas de demostración.</small>
-    `);
+    abrirVentana("Notificaciones",contenido);
+
 }
 
 function verMenu() {
 
-    abrirVentana("Menú principal", `
-        <button class="btn-azul" onclick="cerrarYBuscar()">
+    abrirVentana("Menú principal",`
+
+        <button class="btn-azul"
+                style="background:#087b38"
+                onclick="location.href='./vehiculos.html'">
+
+            <i class="fa-solid fa-circle-plus"></i>
+
+            Registrar nuevo vehículo
+
+        </button>
+
+        <button class="btn-azul"
+                onclick="cerrarYBuscar()">
+
+            <i class="fa-solid fa-search"></i>
+
             Consultar vehículos
+
         </button>
 
-        <button class="btn-azul" onclick="cerrarYComparar()">
+        <button class="btn-azul"
+                onclick="verTodosVehiculos()">
+
+            <i class="fa-solid fa-car"></i>
+
+            Todos los vehículos
+
+        </button>
+
+        <button class="btn-azul"
+                onclick="location.href='./admin.html'">
+
+            <i class="fa-solid fa-gear"></i>
+
+            Panel administrativo
+
+        </button>
+
+        <button class="btn-azul"
+                onclick="cerrarYComparar()">
+
+            <i class="fa-solid fa-car-burst"></i>
+
             Verificar coincidencia de siniestros
+
         </button>
 
-        <p>Registro de vehículos y administración empresarial:
-        pendientes de conexión a Firebase.</p>
+        <button class="btn-azul"
+                style="background:#d71930"
+                onclick="cerrarSesion()">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Cerrar sesión
+
+        </button>
+
     `);
+
 }
 
 function cerrarYBuscar() {
+
     $("ventana").close();
+
     $("buscar").focus();
+
+}
+
+function verTodosVehiculos() {
+
+    $("ventana").close();
+
+    if (!vehiculosCargados) {
+
+        abrirVentana(
+            "Vehículos",
+            "<p>Base de datos no disponible.</p>"
+        );
+
+        return;
+
+    }
+
+    mostrarResultados(vehiculos);
+
 }
 
 function cerrarYComparar() {
 
     $("ventana").close();
 
-    abrirVentana("Verificar siniestro", `
+    abrirVentana("Verificar siniestro",`
+
         <p>Introduce las placas de ambos vehículos.</p>
 
-        <input id="placasA" placeholder="Primer vehículo"
-            style="width:100%;padding:12px;margin-bottom:10px"
-            value="${actual.placas}">
+        <input id="placasA"
+               placeholder="Primer vehículo"
+               style="width:100%;padding:12px;margin-bottom:10px"
+               value="${escapar(actual?.placas || "")}">
 
-        <input id="placasB" placeholder="Segundo vehículo"
-            style="width:100%;padding:12px;margin-bottom:10px">
+        <input id="placasB"
+               placeholder="Segundo vehículo"
+               style="width:100%;padding:12px;margin-bottom:10px">
 
-        <button class="btn-azul" onclick="verificarCoincidencia()">
+        <button class="btn-azul"
+                onclick="verificarCoincidencia()">
+
             Verificar historial
+
         </button>
 
         <div id="resultadoCoincidencia"></div>
+
     `);
+
 }
 
 function verificarCoincidencia() {
 
+    const resultado = $("resultadoCoincidencia");
+
+    if (!vehiculosCargados || !historialCargado) {
+
+        resultado.textContent =
+            "No es posible verificar el historial en este momento.";
+
+        return;
+
+    }
+
     const a = vehiculos.find(v =>
-        normalizar(v.placas) === normalizar($("placasA").value)
+
+        normalizar(v.placas) ===
+        normalizar($("placasA").value)
+
     );
 
     const b = vehiculos.find(v =>
-        normalizar(v.placas) === normalizar($("placasB").value)
+
+        normalizar(v.placas) ===
+        normalizar($("placasB").value)
+
     );
 
-    const resultado = $("resultadoCoincidencia");
-
     if (!a || !b || a.id === b.id) {
-        resultado.textContent = "Introduce dos vehículos registrados y diferentes.";
+
+        resultado.textContent =
+            "Introduce dos vehículos registrados y diferentes.";
+
         return;
+
     }
 
     const hoy = new Date();
-    const limite = new Date(hoy.getTime() - 365 * 86400000);
+
+    const limite =
+        new Date(hoy.getTime() - 365 * 86400000);
 
     const coincidencia = siniestros.find(s => {
+
         const fecha = new Date(s.fecha + "T12:00:00");
 
         return s.vehiculos.includes(a.id)
+
             && s.vehiculos.includes(b.id)
+
             && fecha >= limite
+
             && fecha <= hoy;
+
     });
 
     if (coincidencia) {
 
         resultado.innerHTML = `
+
             <div class="alerta">
-                <b>ALERTA DE COINCIDENCIA</b><br><br>
-                Estos vehículos ya tuvieron un accidente entre sí.<br><br>
-                Fecha: ${fechaMX(coincidencia.fecha)}<br>
-                Folio: ${coincidencia.folio}<br><br>
-                Requiere revisión del administrador antes de registrar otro siniestro.
+
+                <b>ALERTA DE COINCIDENCIA</b>
+
+                <br><br>
+
+                Estos vehículos tienen un accidente
+                previo registrado entre sí.
+
+                <br><br>
+
+                Fecha: ${fechaMX(coincidencia.fecha)}
+
+                <br>
+
+                Folio: ${escapar(coincidencia.folio)}
+
+                <br><br>
+
+                Requiere revisión administrativa
+                antes de registrar otro siniestro.
+
+                Esta coincidencia no demuestra fraude.
+
             </div>
+
         `;
 
     } else {
 
         resultado.textContent =
-            "Sin coincidencias en los últimos 365 días dentro de los datos de demostración.";
+            "Sin coincidencias en los últimos 365 días dentro de los siniestros registrados.";
+
     }
+
 }
 
-mostrarVehiculo(vehiculos[0]);
+async function cerrarSesion() {
+
+    try {
+
+        await signOut(auth);
+
+        window.location.replace("./login.html");
+
+    } catch(error) {
+
+        console.error(error);
+
+        alert("No fue posible cerrar sesión.");
+
+    }
+
+}
+
+Object.assign(window,{
+
+    cambiarModo,
+
+    buscarVehiculo,
+
+    abrirPestana,
+
+    guardarRecordatorio,
+
+    subirDocumento,
+
+    verAlertas,
+
+    verMenu,
+
+    cerrarYBuscar,
+
+    verTodosVehiculos,
+
+    cerrarYComparar,
+
+    verificarCoincidencia,
+
+    cerrarSesion
+
+});
 
 </script>
 
