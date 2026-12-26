@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#061b3d">
+
+<title>Registrar siniestro | Mi Asistente Asegurado</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+* { box-sizing: border-box; }
+
+:root { --azul:#0649cf; --marino:#061b3d; --verde:#087b38; --rojo:#d71930; --borde:#dce0e8; }
+
+body { margin:0; background:#e9edf3; color:#101828; font-family:Arial,Helvetica,sans-serif; }
+
+.app { max-width:650px; margin:auto; min-height:100vh; background:white; }
+
+header { display:flex; align-items:center; gap:14px; padding:20px 15px; background:linear-gradient(135deg,#03142e,#092c59); color:white; }
+
+header a { color:white; font-size:23px; padding:4px; }
+
+header .marca { font-size:18px; font-weight:800; }
+
+header small { font-size:13px; font-weight:normal; color:#d9e6f9; }
+
+main { padding:16px; }
+
+h1 { margin:0 0 12px; font-size:22px; }
+
+h1 i { color:var(--rojo); }
+
+form { display:grid; gap:12px; }
+
+fieldset { margin:0; min-width:0; border:0; padding:0; display:grid; gap:12px; }
+
+label { display:block; font-weight:bold; font-size:14px; margin-bottom:5px; }
+
+input, select, textarea, button { font:inherit; }
+
+input, select, textarea { display:block; width:100%; padding:12px; border:1px solid var(--borde); border-radius:9px; background:#fff; color:#101828; min-width:0; }
+
+input[type=file] { padding:10px; background:#f4f6f9; }
+
+input:focus, select:focus, textarea:focus { outline:2px solid #9cbcf9; outline-offset:1px; }
+
+textarea { resize:vertical; min-height:85px; }
+
+small, .ayuda { color:#526173; font-size:12px; }
+
+.ayuda { margin:6px 0 0; }
+
+details { border:1px solid var(--borde); border-radius:10px; padding:12px; }
+
+summary { cursor:pointer; color:var(--marino); font-weight:bold; }
+
+details > div { margin-top:12px; }
+
+button, .volver { border:0; border-radius:9px; padding:14px; font-weight:bold; cursor:pointer; }
+
+button[type=submit] { color:white; background:var(--rojo); }
+
+button[type=submit]:disabled { opacity:.55; cursor:default; }
+
+.volver { display:block; text-align:center; color:white; background:var(--azul); text-decoration:none; margin-top:12px; }
+
+.estado { border-radius:9px; padding:12px; background:#f1f3f7; font-size:14px; line-height:1.4; white-space:pre-wrap; overflow-wrap:anywhere; }
+
+.estado.error { color:#a91226; background:#fff0f1; }
+
+.estado.ok { color:#08622d; background:#e6f8eb; }
+
+.estado.aviso { color:#78530b; background:#fff7e6; }
+
+.grid { display:grid; gap:12px; }
+
+@media(min-width:500px) { .grid { grid-template-columns:1fr 1fr; } }
+
+[hidden] { display:none !important; }
+
+.registros { margin-top:28px; border-top:1px solid var(--borde); padding-top:18px; }
+
+.registros h2 { margin:0 0 12px; font-size:19px; }
+
+.registro { margin-top:10px; background:#f8fafc; border:1px solid var(--borde); border-radius:10px; padding:12px; }
+
+.registro strong, .registro small { display:block; margin-bottom:5px; overflow-wrap:anywhere; }
+
+.registro a { color:var(--azul); font-weight:bold; font-size:13px; }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+
+    <a href="./index.html" id="regresar" aria-label="Regresar"><i class="fa-solid fa-arrow-left"></i></a>
+
+    <i class="fa-solid fa-shield-halved" style="font-size:36px"></i>
+
+    <div class="marca">MI ASISTENTE ASEGURADO<br><small>Registro de siniestros</small></div>
+
+</header>
+
+<main>
+
+    <div id="conexion" class="estado" role="status">Verificando acceso...</div>
+
+    <section id="contenido" hidden>
+
+        <h1><i class="fa-solid fa-car-burst"></i> Registrar siniestro</h1>
+
+        <form id="formulario">
+
+            <fieldset id="campos">
+
+                <div>
+
+                    <label for="vehiculo">Vehículo de la flotilla *</label>
+
+                    <select id="vehiculo" required></select>
+
+                </div>
+
+                <div class="grid">
+
+                    <div>
+
+                        <label for="fecha">Fecha del siniestro *</label>
+
+                        <input type="date" id="fecha" required>
+
+                    </div>
+
+                    <div>
+
+                        <label for="chofer">Nombre del chofer *</label>
+
+                        <input id="chofer" autocomplete="off" required maxlength="150">
+
+                    </div>
+
+                </div>
+
+                <div>
+
+                    <label for="contrario">Otro vehículo involucrado</label>
+
+                    <select id="contrario"></select>
+
+                    <p class="ayuda">Si pertenece a la flotilla, aparecerá el mismo siniestro en ambos expedientes.</p>
+
+                </div>
+
+                <div id="choferContrarioCaja" hidden>
+
+                    <label for="choferContrario">Chofer del segundo vehículo (opcional)</label>
+
+                    <input id="choferContrario" maxlength="150">
+
+                </div>
+
+                <div id="externoCaja" hidden class="grid">
+
+                    <div>
+
+                        <label for="externoNombre">Marca / modelo del otro vehículo</label>
+
+                        <input id="externoNombre" maxlength="120">
+
+                    </div>
+
+                    <div>
+
+                        <label for="externoPlacas">Placas del otro vehículo</label>
+
+                        <input id="externoPlacas" maxlength="30" style="text-transform:uppercase">
+
+                    </div>
+
+                </div>
+
+                <div id="coincidencia" class="estado aviso" hidden></div>
+
+                <div>
+
+                    <label for="fotos">Fotos del choque</label>
+
+                    <input type="file" id="fotos" multiple accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+
+                    <p class="ayuda">Selecciona una o varias fotos (hasta 10 MB por imagen). Si no tienes fotos, podrás registrar el siniestro de todos modos.</p>
+
+                </div>
+
+                <details>
+
+                    <summary>Datos adicionales (opcional)</summary>
+
+                    <div>
+
+                        <label for="folio">Folio de la aseguradora</label>
+
+                        <input id="folio" maxlength="100">
+
+                    </div>
+
+                    <div>
+
+                        <label for="lugar">Lugar</label>
+
+                        <input id="lugar" maxlength="250">
+
+                    </div>
+
+                    <div>
+
+                        <label for="descripcion">Descripción</label>
+
+                        <textarea id="descripcion" maxlength="1500"></textarea>
+
+                    </div>
+
+                    <div>
+
+                        <label for="monto">Daños estimados (MXN)</label>
+
+                        <input id="monto" type="number" min="0" step="0.01">
+
+                    </div>
+
+                </details>
+
+            </fieldset>
+
+            <div id="mensaje" class="estado" role="status" aria-live="polite" hidden></div>
+
+            <button type="submit" id="guardar" disabled><i class="fa-solid fa-floppy-disk"></i> Guardar siniestro</button>
+
+        </form>
+
+        <a class="volver" id="verExpediente" href="./index.html" hidden>Ver expediente del vehículo</a>
+
+        <section class="registros">
+
+            <h2>Siniestros registrados</h2>
+
+            <input id="buscarSiniestro" type="search" aria-label="Buscar siniestro"
+
+                placeholder="Buscar por folio, placas o chofer" autocomplete="off">
+
+            <div id="listaRegistros" role="status">Cargando registros...</div>
+
+        </section>
+
+    </section>
+
+</main>
+
+</div>
+
+<script type="module">
+
+import { auth, db } from "./firebase-config.js";
+
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+
+    collection, getDocs, getDoc, doc, setDoc, updateDoc,
+
+    arrayUnion, serverTimestamp
+
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const SUPERADMIN = "HupXIR0PJ8Zdl8CtiCQpQfjNyg72";
+
+const $ = id => document.getElementById(id);
+
+const preseleccionado = new URLSearchParams(location.search).get("vehiculo") || "";
+
+const EXTERNO = "__externo__";
+
+let unidades = [];
+
+let historial = [];
+
+let registro = null;
+
+let ocupado = false;
+
+function actualFecha() {
+
+    const d = new Date();
+
+    return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") +
+
+        "-" + String(d.getDate()).padStart(2,"0");
+
+}
+
+function fechaISO(valor) {
+
+    if (valor?.toDate) {
+
+        const d = valor.toDate();
+
+        return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") +
+
+            "-" + String(d.getDate()).padStart(2,"0");
+
+    }
+
+    return String(valor || "").slice(0,10);
+
+}
+
+function mostrarFecha(fecha) {
+
+    return fecha ? fecha.split("-").reverse().join("/") : "";
+
+}
+
+function texto(id) {
+
+    return $(id).value.trim();
+
+}
+
+function aviso(mensaje, clase = "") {
+
+    $("mensaje").hidden = false;
+
+    $("mensaje").className = "estado" + (clase ? " " + clase : "");
+
+    $("mensaje").textContent = mensaje;
+
+}
+
+function etiquetaVehiculo(v) {
+
+    return [v.placas, v.marca, v.modelo || v.submarca].filter(Boolean).join(" · ") || v.id;
+
+}
+
+function volverA(id) {
+
+    return "./index.html" + (id ? "?vehiculo=" + encodeURIComponent(id) : "");
+
+}
+
+function cargarContrarios() {
+
+    const seleccionado = $("vehiculo").value;
+
+    const anterior = $("contrario").value;
+
+    $("contrario").replaceChildren(new Option("Sin otro vehículo registrado", ""), new Option("Otro vehículo externo a la flotilla", EXTERNO));
+
+    for (const v of unidades) {
+
+        if (v.id !== seleccionado) $("contrario").add(new Option(etiquetaVehiculo(v), v.id));
+
+    }
+
+    if (Array.from($("contrario").options).some(o => o.value === anterior)) {
+
+        $("contrario").value = anterior;
+
+    }
+
+    $("regresar").href = volverA(seleccionado);
+
+    cambiarContrario();
+
+}
+
+function cambiarContrario() {
+
+    const otro = $("contrario").value;
+
+    $("externoCaja").hidden = otro !== EXTERNO;
+
+    $("choferContrarioCaja").hidden = !otro || otro === EXTERNO;
+
+    const principal = $("vehiculo").value;
+
+    const fecha = $("fecha").value;
+
+    const previo = otro && otro !== EXTERNO && historial
+
+        .filter(s => Array.isArray(s.vehiculos) && s.vehiculos.includes(principal) &&
+
+            s.vehiculos.includes(otro) && fechaISO(s.fecha).slice(0,4) === fecha.slice(0,4))
+
+        .sort((a,b) => fechaISO(b.fecha).localeCompare(fechaISO(a.fecha)))[0];
+
+    $("coincidencia").hidden = !previo;
+
+    if (previo) {
+
+        $("coincidencia").textContent = "Ya existe un siniestro registrado entre estos vehículos el " +
+
+            mostrarFecha(fechaISO(previo.fecha)) + ". Verifica que este reporte corresponda a un evento distinto.";
+
+    }
+
+}
+
+function mostrarRegistros() {
+
+    const lista = $("listaRegistros");
+
+    const consulta = $("buscarSiniestro").value.trim().toLowerCase();
+
+    lista.replaceChildren();
+
+    const filtrados = historial.filter(s => {
+
+        const referencias = Array.isArray(s.vehiculos) ? s.vehiculos : [];
+
+        const nombres = referencias.map(id => unidades.find(v => v.id === id))
+
+            .filter(Boolean).map(etiquetaVehiculo).join(" ");
+
+        return [s.folio, s.chofer, s.conductor, nombres, mostrarFecha(fechaISO(s.fecha))]
+
+            .filter(Boolean).join(" ").toLowerCase().includes(consulta);
+
+    }).sort((a,b) => fechaISO(b.fecha).localeCompare(fechaISO(a.fecha)));
+
+    if (!filtrados.length) {
+
+        lista.textContent = consulta ? "No se encontraron coincidencias." : "Sin siniestros registrados.";
+
+        return;
+
+    }
+
+    for (const s of filtrados) {
+
+        const ids = Array.isArray(s.vehiculos) ? s.vehiculos : [];
+
+        const caja = document.createElement("article");
+
+        caja.className = "registro";
+
+        const titulo = document.createElement("strong");
+
+        titulo.textContent = (s.folio || s.id || "Siniestro") + " · " + mostrarFecha(fechaISO(s.fecha));
+
+        const unidadesTexto = document.createElement("small");
+
+        unidadesTexto.textContent = ids.map(id => unidades.find(v => v.id === id))
+
+            .filter(Boolean).map(etiquetaVehiculo).join(" / ") || "Vehículo sin registro";
+
+        const choferTexto = document.createElement("small");
+
+        choferTexto.textContent = "Chofer: " + (s.chofer || s.conductor || "Sin registro") +
+
+            " · Fotos: " + (Array.isArray(s.fotos) ? s.fotos.length : 0);
+
+        caja.append(titulo, unidadesTexto, choferTexto);
+
+        const id = s.vehiculoPrincipal || ids[0];
+
+        if (id) {
+
+            const enlace = document.createElement("a");
+
+            enlace.href = volverA(id);
+
+            enlace.textContent = "Ver expediente";
+
+            caja.appendChild(enlace);
+
+        }
+
+        lista.appendChild(caja);
+
+    }
+
+}
+
+async function refrescarRegistros() {
+
+    try {
+
+        const datos = await getDocs(collection(db, "siniestros"));
+
+        historial = datos.docs.map(d => ({ ...d.data(), id:d.id }));
+
+        mostrarRegistros();
+
+        cambiarContrario();
+
+    } catch (error) {
+
+        console.error(error);
+
+        $("listaRegistros").textContent = "No se pudo consultar el registro de siniestros.";
+
+    }
+
+}
+
+$("buscarSiniestro").addEventListener("input", mostrarRegistros);
+
+$("vehiculo").addEventListener("change", cargarContrarios);
+
+$("contrario").addEventListener("change", cambiarContrario);
+
+$("fecha").addEventListener("change", cambiarContrario);
+
+$("fecha").value = actualFecha();
+
+$("fecha").max = actualFecha();
+
+$("regresar").href = volverA(preseleccionado);
+
+onAuthStateChanged(auth, async usuario => {
+
+    $("contenido").hidden = true;
+
+    $("conexion").hidden = false;
+
+    if (!usuario) {
+
+        location.replace("./login.html");
+
+        return;
+
+    }
+
+    if (usuario.uid !== SUPERADMIN) {
+
+        $("conexion").textContent = "No tienes permisos para registrar siniestros.";
+
+        return;
+
+    }
+
+    try {
+
+        const datos = await getDocs(collection(db, "vehiculos"));
+
+        if (auth.currentUser?.uid !== usuario.uid) return;
+
+        unidades = datos.docs.map(d => ({ ...d.data(), id:d.id }))
+
+            .sort((a,b) => etiquetaVehiculo(a).localeCompare(etiquetaVehiculo(b)));
+
+        if (!unidades.length) {
+
+            $("conexion").textContent = "Primero registra un vehículo de la flotilla.";
+
+            return;
+
+        }
+
+        $("vehiculo").replaceChildren(new Option("Selecciona el vehículo", ""));
+
+        unidades.forEach(v => $("vehiculo").add(new Option(etiquetaVehiculo(v), v.id)));
+
+        $("vehiculo").value = unidades.some(v => v.id === preseleccionado)
+
+            ? preseleccionado : (unidades.length === 1 ? unidades[0].id : "");
+
+        cargarContrarios();
+
+        $("contenido").hidden = false;
+
+        $("conexion").hidden = true;
+
+        $("guardar").disabled = false;
+
+        await refrescarRegistros();
+
+    } catch (error) {
+
+        console.error(error);
+
+        $("conexion").textContent = "No se pudo consultar la flotilla. Revisa tu conexión o permisos.";
+
+    }
+
+});
+
+async function api(ruta, datos) {
+
+    const usuario = auth.currentUser;
+
+    if (!usuario || usuario.uid !== SUPERADMIN) throw new Error("Inicia sesión nuevamente.");
+
+    const respuesta = await fetch(ruta, {
+
+        method:"POST",
+
+        headers:{ "Content-Type":"application/json", Authorization:"Bearer " + await usuario.getIdToken() },
+
+        body:JSON.stringify(datos),
+
+        cache:"no-store"
+
+    });
+
+    const json = await respuesta.json().catch(() => ({}));
+
+    if (!respuesta.ok) throw new Error(json.error || json.mensaje || "No se pudo completar la operación.");
+
+    return json;
+
+}
+
+function prepararRegistro() {
+
+    const id = $("vehiculo").value;
+
+    const otro = $("contrario").value;
+
+    const fecha = $("fecha").value;
+
+    const chofer = texto("chofer");
+
+    if (!unidades.some(v => v.id === id) || !fecha || fecha > actualFecha() || !chofer) {
+
+        throw new Error("Selecciona el vehículo, una fecha válida y escribe el nombre del chofer.");
+
+    }
+
+    if (otro && otro !== EXTERNO && (otro === id || !unidades.some(v => v.id === otro))) {
+
+        throw new Error("Selecciona otro vehículo diferente.");
+
+    }
+
+    const archivos = Array.from($("fotos").files);
+
+    for (const archivo of archivos) {
+
+        if (!/\.(jpe?g|png|webp)$/i.test(archivo.name) || !archivo.size || archivo.size > 10485760) {
+
+            throw new Error("Selecciona imágenes JPG, PNG o WebP de hasta 10 MB: " + archivo.name);
+
+        }
+
+    }
+
+    const ids = [id];
+
+    if (otro && otro !== EXTERNO) ids.push(otro);
+
+    const conductores = Object.fromEntries([[id, chofer]]);
+
+    if (ids.length > 1 && texto("choferContrario")) {
+
+        conductores[otro] = texto("choferContrario");
+
+    }
+
+    const ref = doc(collection(db, "siniestros"));
+
+    const folio = texto("folio") || "SIN-" + ref.id.toUpperCase();
+
+    return {
+
+        ref, id, folio, confirmado:false, guardadoCompleto:false,
+
+        datos:{
+
+            folio, fecha, chofer, conductores, vehiculoPrincipal:id,
+
+            vehiculos:ids,
+
+            contrarioExterno:otro === EXTERNO ? {
+
+                nombre:texto("externoNombre"),
+
+                placas:texto("externoPlacas").toUpperCase()
+
+            } : null,
+
+            lugar:texto("lugar"), descripcion:texto("descripcion"),
+
+            monto:Math.max(0, Number($("monto").value) || 0),
+
+            estado:"Pendiente", fotos:[], creadoPor:SUPERADMIN
+
+        },
+
+        fotos:archivos.map(archivo => ({archivo, subido:null, enlace:null, intentoRegistro:false})),
+
+        completadas:0
+
+    };
+
+}
+
+async function guardarFoto(tarea) {
+
+    // Una foto tiene un único documento privado bajo el vehículo principal.
+
+    if (!tarea.subido) {
+
+        const firma = await api("/api/firmar-subida", {
+
+            vehiculoId:registro.id, categoria:"foto_siniestro", nombre:tarea.archivo.name
+
+        });
+
+        if (!firma.cloud_name || !firma.signature || !firma.api_key ||
+
+            !firma.public_id || !firma.timestamp || firma.type !== "authenticated") {
+
+            throw new Error("No se recibió una firma válida de Cloudinary.");
+
+        }
+
+        const form = new FormData();
+
+        form.append("file", tarea.archivo);
+
+        for (const campo of ["timestamp","public_id","type","overwrite","signature","api_key"]) {
+
+            if (firma[campo] !== undefined) form.append(campo, String(firma[campo]));
+
+        }
+
+        const respuesta = await fetch(
+
+            "https://api.cloudinary.com/v1_1/" + encodeURIComponent(firma.cloud_name) + "/auto/upload",
+
+            {method:"POST", body:form}
+
+        );
+
+        const datos = await respuesta.json().catch(() => ({}));
+
+        if (!respuesta.ok || !datos.public_id || !datos.resource_type) {
+
+            throw new Error(datos.error?.message || "No se pudo subir la fotografía.");
+
+        }
+
+        tarea.subido = {
+
+            vehiculoId:registro.id, categoria:"foto_siniestro", nombre:tarea.archivo.name,
+
+            public_id:datos.public_id, resource_type:datos.resource_type
+
+        };
+
+    }
+
+    if (!tarea.enlace && tarea.intentoRegistro) {
+
+        const documentos = await getDocs(collection(db,"vehiculos",registro.id,"documentos"));
+
+        const existente = documentos.docs.find(d => {
+
+            const x = d.data();
+
+            return (x.public_id || x.publicId || x.cloudinaryPublicId) === tarea.subido.public_id;
+
+        });
+
+        if (existente) tarea.enlace = {vehiculoId:registro.id, documentoId:existente.id};
+
+    }
+
+    if (!tarea.enlace) {
+
+        tarea.intentoRegistro = true;
+
+        const respuesta = await api("/api/guardar-documento", tarea.subido);
+
+        if (respuesta.estado !== "OK" || !respuesta.documentoId) {
+
+            throw new Error(respuesta.mensaje || "No se confirmó el registro de la foto.");
+
+        }
+
+        tarea.enlace = {vehiculoId:registro.id, documentoId:respuesta.documentoId};
+
+    }
+
+    // arrayUnion evita adjuntar dos veces la misma referencia al reintentar.
+
+    await updateDoc(registro.ref, { fotos:arrayUnion(tarea.enlace) });
+
+}
+
+window.addEventListener("beforeunload", evento => {
+
+    if (ocupado || (registro?.confirmado && !registro.guardadoCompleto)) {
+
+        evento.preventDefault();
+
+        evento.returnValue = "";
+
+    }
+
+});
+
+$("formulario").addEventListener("submit", async evento => {
+
+    evento.preventDefault();
+
+    if (ocupado || registro?.guardadoCompleto) return;
+
+    if (auth.currentUser?.uid !== SUPERADMIN) {
+
+        aviso("Inicia sesión nuevamente.", "error");
+
+        return;
+
+    }
+
+    try {
+
+        if (!registro) registro = prepararRegistro();
+
+    } catch (error) {
+
+        aviso(error.message, "error");
+
+        return;
+
+    }
+
+    ocupado = true;
+
+    $("campos").disabled = true;
+
+    $("guardar").disabled = true;
+
+    try {
+
+        if (!registro.confirmado) {
+
+            aviso("Guardando el siniestro…");
+
+            const existente = await getDoc(registro.ref);
+
+            if (!existente.exists()) {
+
+                await setDoc(registro.ref, { ...registro.datos, creadoEn:serverTimestamp() });
+
+            }
+
+            registro.confirmado = true;
+
+        }
+
+        while (registro.fotos.length) {
+
+            const tarea = registro.fotos[0];
+
+            aviso("Siniestro guardado. Subiendo fotografía " + (registro.completadas+1) +
+
+                " de " + (registro.completadas + registro.fotos.length) + "…");
+
+            await guardarFoto(tarea);
+
+            registro.fotos.shift();
+
+            registro.completadas++;
+
+        }
+
+        registro.guardadoCompleto = true;
+
+        aviso("Siniestro guardado correctamente. Folio: " + registro.folio +
+
+            "\nFotografías guardadas: " + registro.completadas, "ok");
+
+        $("guardar").textContent = "Siniestro registrado";
+
+        $("verExpediente").href = volverA(registro.id);
+
+        $("verExpediente").hidden = false;
+
+        $("regresar").href = volverA(registro.id);
+
+        await refrescarRegistros();
+
+    } catch (error) {
+
+        console.error(error);
+
+        aviso((registro.confirmado ? "Siniestro guardado. Faltan fotografías por registrar. "
+
+            : "No se confirmó el registro. ") + (error.message || "Error de conexión.") +
+
+            "\nPresiona Reintentar para continuar sin crear otro siniestro.", "error");
+
+        $("guardar").textContent = "Reintentar";
+
+        $("guardar").disabled = false;
+
+    } finally {
+
+        ocupado = false;
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>
+
